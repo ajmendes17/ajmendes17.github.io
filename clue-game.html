@@ -12,29 +12,39 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
-</head>
+<link rel="stylesheet" href="particle-gallery/project-transition.css">
+  <link rel="stylesheet" href="particle-gallery/case-hero.css">
+    <script defer src="particle-gallery/solid.js"></script>
+    <script defer src="particle-gallery/gallery.js"></script>
+  </head>
 <body id="home" class="project-detail-page">
     <a class="skip" href="#main-content">Skip to content</a>
     <header class="site-header wrap">
       <a class="wordmark" href="index.html" aria-label="AJ Mendes home">AJM<span class="orange">.</span></a>
       <nav aria-label="Main navigation">
-        <a href="index.html#projects">Work <span>06</span></a>
+        <a href="index.html#projects">Work</a>
         <a href="index.html#about">About</a>
         <a href="index.html#contact">Let’s talk</a>
       </nav>
     </header>
 
     <main id="main-content" tabindex="-1">
-    <section class="project-header">
+      <section class="case-particle-hero" aria-labelledby="case-title">
+        <div class="case-intro">
+          <a href="index.html#project-5">Back to selected work</a>
+          <p class="case-category">05 / 06　·　Game development</p>
+          <h1 id="case-title" data-project-title="clue-game">ClueGame</h1>
+          <p class="case-deck">A Java Swing implementation of Clue with config-driven board loading, graph-based movement, card dealing, suggestions, accusations, and computer-player decision logic.</p>
+          <a class="case-read" href="#case-content">Explore the project ↓</a>
+        </div>
+        <canvas data-sculpture="4" aria-hidden="true"></canvas>
+      </section>
+      <section id="case-content" class="project-header">
         <div class="container">
-            <a href="index.html?project=2#projects" class="back-link">
-                Back to Projects
-            </a>
+
             <div class="project-header-layout">
                 <div class="project-header-content">
-                    <span class="project-category">Software Engineering</span>
-                    <h1 class="project-main-title">ClueGame</h1>
-                    <p class="project-subtitle">A Java Swing implementation of Clue with config-driven board loading, graph-based movement, card dealing, suggestions, accusations, and computer-player decision logic.</p>
+
                     <div class="project-header-tags">
                         <span class="tag">Java</span>
                         <span class="tag">TDD</span>
@@ -82,8 +92,8 @@
                             <p>Switch between two useful zoom levels. Operator explains the experience and rules a player encounters; Builder follows the code and tests that make those rules work.</p>
                         </div>
                         <div class="perspective-toggle" role="tablist" aria-label="ClueGame project perspective">
-                            <button type="button" class="perspective-toggle-btn active" role="tab" aria-selected="true" aria-controls="clue-operator-perspective" data-perspective-target="operator"><span>01</span>Operator</button>
-                            <button type="button" class="perspective-toggle-btn" role="tab" aria-selected="false" aria-controls="clue-builder-perspective" data-perspective-target="builder"><span>02</span>Builder</button>
+                            <button type="button" class="perspective-toggle-btn active" role="tab" aria-selected="true" aria-controls="clue-operator-perspective" data-perspective-target="operator">Operator</button>
+                            <button type="button" class="perspective-toggle-btn" role="tab" aria-selected="false" aria-controls="clue-builder-perspective" data-perspective-target="builder">Builder</button>
                         </div>
                     </div>
                     <div class="perspective-panels" aria-live="polite">

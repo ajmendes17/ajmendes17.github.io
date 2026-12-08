@@ -1,41 +1,35 @@
 const sectionDetails = {
   workflow: {
-    number: "01",
     kicker: "THE STUDY LOOP",
     title: "Learning is a loop, not a pile of notes.",
     copy: "Start with a topic or course source. Study it, try a question, see feedback, and return for review. Local Learning Studio connects each step so learners can see what they worked on and what to do next.",
     flow: ["Choose a topic", "Study & practice", "Review evidence"],
   },
   "knowledge-base": {
-    number: "02",
     kicker: "THE KNOWLEDGE BASE",
     title: "One brain for a whole class.",
     copy: "LLS can export a linked class knowledge base to Obsidian, connecting courses, topics, sources, assessments, and progress. The app remains the study workspace; Obsidian is an optional, one-way export.",
     flow: ["Courses", "Topics & sources", "Progress notes"],
   },
   "maps-lessons": {
-    number: "03",
     kicker: "MAPS & LESSONS",
     title: "See a course take shape, then work through an idea.",
     copy: "Review a proposed course map with modules, concepts, prerequisites, objectives, assessments, and source references. Then save lessons with explanations, analogies, worked examples, and knowledge checks.",
     flow: ["Map a course", "Choose a concept", "Save a lesson"],
   },
   "practice-evidence": {
-    number: "04",
     kicker: "PRACTICE & EVIDENCE",
     title: "Every attempt adds context.",
     copy: "Practice records answers, confidence, hint use, and feedback. Progress views show activity and recent results, while recall reviews can be suggested at 1-, 3-, and 7-day intervals. These are review signals, not calibrated mastery estimates.",
     flow: ["Answer", "Reflect", "Review again"],
   },
   architecture: {
-    number: "05",
     kicker: "LOCAL ARCHITECTURE",
     title: "Personal data, on your machine.",
     copy: "The React interface, Fastify local service, and SQLite database store course files and learner records locally by default. AI-supported tasks use the learner’s authenticated Codex installation, and structured results are validated before saving.",
     flow: ["React / TypeScript", "Fastify", "SQLite"],
   },
   status: {
-    number: "06",
     kicker: "STATUS & NEXT",
     title: "A personal tool, growing one learning loop at a time.",
     copy: "LLS is an actively developed personal application, not a hosted multi-user platform. Current boundaries include no scanned-document OCR, no calibrated mastery estimates, and one-way Obsidian export.",
@@ -169,7 +163,6 @@ function selectSection(id) {
   if (!data) return;
 
   selectedSection = id;
-  detail.querySelector("[data-detail-number]").textContent = data.number;
   detail.querySelector("[data-detail-kicker]").textContent = data.kicker;
   detail.querySelector("#detail-title").textContent = data.title;
   detail.querySelector("[data-detail-copy]").textContent = data.copy;

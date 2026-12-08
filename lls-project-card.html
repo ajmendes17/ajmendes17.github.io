@@ -11,6 +11,10 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="particle-gallery/project-transition.css">
+  <link rel="stylesheet" href="particle-gallery/case-hero.css">
+    <script defer src="particle-gallery/solid.js"></script>
+    <script defer src="particle-gallery/gallery.js"></script>
   </head>
   <body class="lls-preview-page">
     <a class="skip" href="#main-content">Skip to content</a>
@@ -23,10 +27,20 @@
     </header>
 
     <main id="main-content" tabindex="-1">
+      <section class="case-particle-hero" aria-labelledby="case-title">
+        <div class="case-intro">
+          <a href="index.html#project-2">Back to selected work</a>
+          <p class="case-category">02 / 06　·　Learning software</p>
+          <h1 id="case-title" data-project-title="lls-project-card">Local Learning Studio</h1>
+          <p class="case-deck">Follow a course topic from source material through practice, feedback, and review in one local workspace.</p>
+          <a class="case-read" href="#project-map">Explore the project ↓</a>
+        </div>
+        <canvas data-sculpture="1" aria-hidden="true"></canvas>
+      </section>
       <section class="graph-hero wrap" id="project-map" aria-labelledby="project-title">
         <div class="graph-heading">
           <p class="eyebrow"><span class="status-dot"></span> LOCAL LEARNING STUDIO / IN DEVELOPMENT</p>
-          <h1 id="project-title">A study space, connected<span class="orange">.</span></h1>
+          <h2 id="project-title">Explore the study workflow</h2>
           <p>Choose a node. Keep the whole system in view.</p>
         </div>
 
@@ -36,7 +50,7 @@
           </div>
 
           <section class="graph-detail" aria-live="polite" aria-atomic="true" aria-labelledby="detail-title">
-            <p class="eyebrow"><span data-detail-number>01</span> / <span data-detail-kicker>THE STUDY LOOP</span></p>
+            <p class="eyebrow"><span data-detail-kicker>THE STUDY LOOP</span></p>
             <h2 id="detail-title">Learning is a loop, not a pile of notes.</h2>
             <p data-detail-copy>Start with a topic or course source. Study it, try a question, see feedback, and return for review. Local Learning Studio connects each step so learners can see what they worked on and what to do next.</p>
             <div class="detail-flow" data-detail-flow aria-label="Study workflow">
@@ -52,14 +66,14 @@
         <summary>Read all project sections</summary>
         <div class="project-sections">
         <section class="project-section" id="workflow" data-project-section="workflow" aria-labelledby="workflow-title">
-          <p class="eyebrow">01 / THE STUDY LOOP</p>
+          <p class="eyebrow">THE STUDY LOOP</p>
           <h2 id="workflow-title">Learning is a loop, not a pile of notes.</h2>
           <p>Start with a topic or course source. Study it, try a question, see feedback, and return for review. LLS connects the steps so learners can see what they worked on and what might help next.</p>
-          <div class="workflow-steps"><span>Choose a topic</span><b>01</b><span>Study & practice</span><b>02</b><span>Review evidence</span><b>03</b></div>
+          <div class="workflow-steps"><span>Choose a topic</span><span>Study & practice</span><span>Review evidence</span></div>
         </section>
 
         <section class="project-section graph-feature" id="knowledge-base" data-project-section="knowledge-base" aria-labelledby="knowledge-title">
-          <p class="eyebrow">02 / THE KNOWLEDGE BASE</p>
+          <p class="eyebrow">THE KNOWLEDGE BASE</p>
           <div class="section-split">
             <div><h2 id="knowledge-title">One brain for a whole class.</h2><p>LLS can export a linked class knowledge base to Obsidian, connecting courses, topics, sources, assessments, and progress in a graph you can explore.</p><p>The app remains the study workspace. Obsidian is an optional, one-way export; refreshes preserve learner-authored sections in exported notes.</p></div>
             <div class="mini-graph" aria-label="Illustration of linked class knowledge notes"><span class="mini-edge e1"></span><span class="mini-edge e2"></span><span class="mini-edge e3"></span><span class="mini-edge e4"></span><b class="mini-center">CLASS<br />BRAIN</b><i class="mini-node mn1">Course</i><i class="mini-node mn2">Topic</i><i class="mini-node mn3">Source</i><i class="mini-node mn4">Progress</i></div>
@@ -67,21 +81,21 @@
         </section>
 
         <section class="project-section" id="maps-lessons" data-project-section="maps-lessons" aria-labelledby="maps-title">
-          <p class="eyebrow">03 / MAPS & LESSONS</p>
+          <p class="eyebrow">MAPS & LESSONS</p>
           <h2 id="maps-title">See the shape of a course. Then work through an idea.</h2>
           <p>LLS can propose a reviewable course map of modules, concepts, prerequisites, objectives, and assessments. Learners can study a topic or source with saved lessons that include explanations, analogies, worked examples, and knowledge checks.</p>
           <div class="capability-row"><span>Review before accepting</span><span>Keep source references</span><span>Save lessons by class</span><span>Render mathematical notation</span></div>
         </section>
 
         <section class="project-section" id="practice-evidence" data-project-section="practice-evidence" aria-labelledby="evidence-title">
-          <p class="eyebrow">04 / PRACTICE & EVIDENCE</p>
+          <p class="eyebrow">PRACTICE & EVIDENCE</p>
           <h2 id="evidence-title">Every attempt adds context.</h2>
           <p>Practice records answers, confidence, hint use, and feedback. Progress views show activity and recent results, and recall reviews can be suggested at 1-, 3-, and 7-day intervals. These signals help guide review; they are not calibrated mastery estimates.</p>
           <div class="evidence-pills"><span>Answer</span><span>Confidence</span><span>Hints</span><span>Feedback</span><span>Recall</span></div>
         </section>
 
         <section class="project-section" id="architecture" data-project-section="architecture" aria-labelledby="architecture-title">
-          <p class="eyebrow">05 / LOCAL ARCHITECTURE</p>
+          <p class="eyebrow">LOCAL ARCHITECTURE</p>
           <h2 id="architecture-title">Personal data, on your machine.</h2>
           <p>The web interface, local service, and SQLite database work together to store course files and learner records locally by default. For AI-supported tasks, the local service uses the learner’s authenticated Codex installation and validates structured results before saving them.</p>
           <div class="architecture-line"><span>React / TypeScript</span><i>↔</i><span>Fastify local service</span><i>↔</i><span>SQLite</span></div>
@@ -89,7 +103,7 @@
         </section>
 
         <section class="project-section status-section" id="status" data-project-section="status" aria-labelledby="status-title">
-          <p class="eyebrow">06 / STATUS & NEXT</p>
+          <p class="eyebrow">STATUS & NEXT</p>
           <span class="status-badge">IN DEVELOPMENT</span>
           <h2 id="status-title">A personal tool, growing one learning loop at a time.</h2>
           <p>Local Learning Studio is an actively developed personal application, not a hosted multi-user platform. Current boundaries include no scanned-document OCR, no calibrated mastery estimates, and one-way Obsidian export.</p>

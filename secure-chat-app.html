@@ -11,27 +11,39 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
-</head>
+<link rel="stylesheet" href="particle-gallery/project-transition.css">
+  <link rel="stylesheet" href="particle-gallery/case-hero.css">
+    <script defer src="particle-gallery/solid.js"></script>
+    <script defer src="particle-gallery/gallery.js"></script>
+  </head>
 <body id="home" class="secure-chat-page project-detail-page">
     <a class="skip" href="#main-content">Skip to content</a>
     <header class="site-header wrap">
         <a class="wordmark" href="index.html" aria-label="AJ Mendes home">AJM<span class="orange">.</span></a>
         <nav aria-label="Main navigation">
-            <a href="index.html#projects">Work <span>06</span></a>
+            <a href="index.html#projects">Work</a>
             <a href="index.html#about">About</a>
             <a href="index.html#contact">Let’s talk</a>
         </nav>
     </header>
 
     <main id="main-content" tabindex="-1">
-        <section class="project-header">
+      <section class="case-particle-hero" aria-labelledby="case-title">
+        <div class="case-intro">
+          <a href="index.html#project-3">Back to selected work</a>
+          <p class="case-category">03 / 06　·　Security</p>
+          <h1 id="case-title" data-project-title="secure-chat-app">Secure Chat</h1>
+          <p class="case-deck">An educational Python chat application built to make encrypted messaging easier to understand, from the plain-English idea to the cryptographic implementation details.</p>
+          <a class="case-read" href="#case-content">Explore the project ↓</a>
+        </div>
+        <canvas data-sculpture="2" aria-hidden="true"></canvas>
+      </section>
+      <section id="case-content" class="project-header">
             <div class="container">
-                <a href="index.html?project=1#projects" class="back-link">Back to Projects</a>
+
                 <div class="project-header-layout secure-chat-header-layout">
                     <div class="project-header-content">
-                        <span class="project-category">Cybersecurity</span>
-                        <h1 class="project-main-title">Secure Chat Application</h1>
-                        <p class="project-subtitle">An educational Python chat application built to make encrypted messaging easier to understand, from the plain-English idea to the cryptographic implementation details.</p>
+
                         <div class="project-header-tags">
                             <span class="tag">Python</span>
                             <span class="tag">Cryptography</span>
@@ -133,8 +145,8 @@
                                     <p>Start with what the system enables, or inspect how it was built and validated.</p>
                                 </div>
                                 <div class="perspective-toggle" role="tablist" aria-label="Secure Chat project perspective">
-                                    <button type="button" class="perspective-toggle-btn active" role="tab" aria-selected="true" aria-controls="secure-operator-perspective" data-perspective-target="operator"><span>01</span>Operator</button>
-                                    <button type="button" class="perspective-toggle-btn" role="tab" aria-selected="false" aria-controls="secure-builder-perspective" data-perspective-target="builder"><span>02</span>Builder</button>
+                                    <button type="button" class="perspective-toggle-btn active" role="tab" aria-selected="true" aria-controls="secure-operator-perspective" data-perspective-target="operator">Operator</button>
+                                    <button type="button" class="perspective-toggle-btn" role="tab" aria-selected="false" aria-controls="secure-builder-perspective" data-perspective-target="builder">Builder</button>
                                 </div>
                             </div>
                             <div class="perspective-panels" aria-live="polite">

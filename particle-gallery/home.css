@@ -1,0 +1,26 @@
+.atrium {position:relative;isolation:isolate;height:100svh;min-height:400px;overflow:hidden;background:#171615;color:#fff5e8}
+.atrium-image {position:absolute;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:65% center;transform:scale(var(--zoom,1.03));transform-origin:68% 85%}
+.atrium:before {content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#110f0d66,transparent 67%),linear-gradient(0deg,#100e0caa,transparent 24%)}
+.atrium header,.atrium-foot {position:absolute;left:5vw;right:5vw;display:flex;align-items:center;justify-content:space-between;padding:20px 0}
+.atrium header {border-bottom:1px solid #ffffff55}
+.atrium header>a {font-weight:800;font-size:24px}
+.atrium nav {display:flex;gap:24px}
+.atrium a {color:inherit}.atrium-foot {bottom:0}
+.atrium-title {position:absolute;left:5vw;bottom:19%}
+.atrium-title h1 {color:inherit;margin:0;font:500 clamp(64px,10vw,160px)/1 'Manrope',sans-serif;letter-spacing:-.075em}
+.atrium-title p {font-size:clamp(20px,2.3vw,38px);color:inherit;margin:.3em 0}
+.sculptures {position:relative;background:radial-gradient(ellipse at 72% 45%,#282723,#141615 68%);color:#f2ebde}
+.sculpture-stage {position:sticky;z-index:1;top:0;height:100svh;margin-bottom:-100svh;pointer-events:none}
+.sculpture-stage canvas {position:absolute;right:var(--sculpture-right);width:var(--sculpture-width);height:var(--sculpture-height);top:var(--sculpture-top)}
+.sculptures article {position:relative;height:100svh;display:grid;align-content:center;padding:0 6vw}
+.sculptures article div {max-width:36vw}
+.sculptures small {font:12px monospace;letter-spacing:.08em;color:#ffb982;text-transform:uppercase}
+.sculptures h2 {color:inherit;font:500 clamp(40px,5vw,86px)/1 'Manrope',sans-serif;letter-spacing:-.06em;margin:.35em 0}
+.sculptures p {max-width:36ch;color:#d2cfc6}
+.sculptures article a {display:inline-block;color:#ffbd91;margin-top:14px;text-decoration:underline;text-underline-offset:6px}
+@media(max-width:700px){.sculptures article{align-content:start;padding-top:54svh}.sculptures article div{max-width:100%}.atrium-foot{font-size:13px}}
+/* Align direct project links with the same resting position as a gesture. */
+#projects, .sculptures article {scroll-margin-top:-35px}
+.sculpture-stage canvas {mask-image:linear-gradient(to bottom,transparent,#000 12%,#000 95%,transparent),linear-gradient(to right,transparent,#000 12%,#000 88%,transparent);mask-composite:intersect}
+/* The sticky stage overlaps the chapters but must end at the About boundary. */
+.sculptures {overflow:clip;isolation:isolate}

@@ -13,27 +13,39 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
-</head>
+<link rel="stylesheet" href="particle-gallery/project-transition.css">
+  <link rel="stylesheet" href="particle-gallery/case-hero.css">
+    <script defer src="particle-gallery/solid.js"></script>
+    <script defer src="particle-gallery/gallery.js"></script>
+  </head>
 <body id="home" class="marketpulse-page project-detail-page">
     <a class="skip" href="#main-content">Skip to content</a>
     <header class="site-header wrap">
       <a class="wordmark" href="index.html" aria-label="AJ Mendes home">AJM<span class="orange">.</span></a>
       <nav aria-label="Main navigation">
-        <a href="index.html#projects">Work <span>06</span></a>
+        <a href="index.html#projects">Work</a>
         <a href="index.html#about">About</a>
         <a href="index.html#contact">Let’s talk</a>
       </nav>
     </header>
 
     <main id="main-content" tabindex="-1">
-        <section class="project-header">
+      <section class="case-particle-hero" aria-labelledby="case-title">
+        <div class="case-intro">
+          <a href="index.html#project-4">Back to selected work</a>
+          <p class="case-category">04 / 06　·　Machine learning</p>
+          <h1 id="case-title" data-project-title="marketpulse-ai">MarketPulse AI</h1>
+          <p class="case-deck">An educational machine-learning laboratory built to practice feature engineering, train different model families, and compare how they behave on the same real-world dataset.</p>
+          <a class="case-read" href="#case-content">Explore the project ↓</a>
+        </div>
+        <canvas data-sculpture="3" aria-hidden="true"></canvas>
+      </section>
+      <section id="case-content" class="project-header">
             <div class="container">
-                <a href="index.html?project=4#projects" class="back-link">Back to Projects</a>
+
                 <div class="project-header-layout">
                     <div class="project-header-content">
-                        <span class="project-category">Machine Learning</span>
-                        <h1 class="project-main-title">MarketPulse AI</h1>
-                        <p class="project-subtitle">An educational machine-learning laboratory built to practice feature engineering, train different model families, and compare how they behave on the same real-world dataset.</p>
+
                         <div class="project-header-tags">
                             <span class="tag">Python</span><span class="tag">scikit-learn</span><span class="tag">TensorFlow</span><span class="tag">Backtesting</span><span class="tag">Streamlit</span>
                         </div>
@@ -82,7 +94,7 @@
                             <h3 id="marketpulse-flow-title" class="sr-only">MarketPulse model workflow</h3>
                             <div class="marketpulse-flow-grid">
                                 <section class="flow-stage flow-inputs" aria-label="Engineered input features">
-                                    <span class="flow-stage-number">01 / INPUTS</span>
+                                    <span class="flow-stage-number">INPUTS</span>
                                     <h3>Engineered features</h3>
                                     <ul class="feature-weight-list">
                                         <li><span>Returns</span><span class="feature-mark" aria-hidden="true">●</span></li>
@@ -96,7 +108,7 @@
                                 </section>
                                 <div class="flow-connector" aria-hidden="true"><span>same inputs</span><i></i></div>
                                 <section class="flow-stage flow-models" aria-label="Three model families learn different relationships">
-                                    <span class="flow-stage-number">02 / LEARN</span>
+                                    <span class="flow-stage-number">LEARN</span>
                                     <h3>Model-specific weights</h3>
                                     <div class="model-weight-card">
                                         <strong>Logistic regression</strong>
@@ -116,7 +128,7 @@
                                 </section>
                                 <div class="flow-connector flow-connector-output" aria-hidden="true"><span>score</span><i></i></div>
                                 <section class="flow-stage flow-output" aria-label="Probability, threshold, and evaluation">
-                                    <span class="flow-stage-number">03 / EVALUATE</span>
+                                    <span class="flow-stage-number">EVALUATE</span>
                                     <h3>Probability → decision</h3>
                                     <div class="probability-gauge" aria-label="Illustrative probability scale, not a model output"><div><span>Estimated chance</span><strong>p(outperform)</strong></div><i aria-hidden="true"><b></b></i><div class="gauge-labels"><span>0</span><span>threshold sweep</span><span>1</span></div></div>
                                     <p>Threshold sweeps turn scores into candidate decisions. Time-aware backtests then compare results with transaction costs.</p>

@@ -1,0 +1,12 @@
+body:has(.case-particle-hero) {overflow-x:clip}
+body:has(.case-particle-hero) > .site-header {background:#161715;color:#f2ebde;box-shadow:0 0 0 100vmax #161715;clip-path:inset(0 -100vmax)}
+body:has(.case-particle-hero) > .site-header a {color:#f2ebde}
+.acme-page:has(.case-particle-hero) {padding-top:0}
+.case-particle-hero {position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:center;gap:2vw;min-height:calc(100svh + 3rem - var(--case-offset,0px));overflow:clip;width:100vw;margin-inline:calc(50% - 50vw);padding:3vh 5vw 6vh;box-sizing:border-box;background:radial-gradient(ellipse at 74% 42%,#302e28,#161715 65%);color:#f2ebde;text-align:left}
+.case-intro {position:relative;z-index:1}
+.case-particle-hero .case-intro>a {font:500 .9rem/1.5 system-ui,sans-serif;color:#e8b697;text-decoration:underline;text-underline-offset:.3em}
+.case-particle-hero .case-category {font:12px/1.6 monospace;letter-spacing:.08em;text-transform:uppercase;color:#ffb982;margin:clamp(2rem,7vh,5rem) 0 .8rem}
+.case-particle-hero .case-intro h1 {font:500 clamp(3rem,5.8vw,7rem)/1 Manrope,system-ui,sans-serif;letter-spacing:-.065em;color:#f4edde;margin:0;text-wrap:balance}
+.case-particle-hero .case-deck {font:400 clamp(1rem,1.3vw,1.35rem)/1.6 system-ui,sans-serif;color:#d6d1c6;margin:1.3rem 0;max-width:45ch}
+.case-particle-hero canvas {position:absolute;pointer-events:none;right:var(--sculpture-right);top:calc(var(--sculpture-top) - var(--case-offset,0px));width:var(--sculpture-width);height:var(--sculpture-height);mask-image:linear-gradient(0deg,transparent,#000 10% 90%,transparent),linear-gradient(90deg,transparent,#000 12% 88%,transparent);mask-composite:intersect}
+@media(max-width:700px){.case-particle-hero{grid-template-columns:1fr;gap:0;align-content:start;padding:max(1rem,calc(var(--sculpture-top) + var(--sculpture-height) - var(--case-offset,0px))) 6vw 3rem}.case-particle-hero .case-category{margin:1rem 0 .5rem}}

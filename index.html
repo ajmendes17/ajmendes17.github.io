@@ -19,203 +19,35 @@
     <link rel="stylesheet" href="portfolio.css?v=15" />
     <link rel="stylesheet" href="mansion.css?v=1" />
     <script src="portfolio.js?v=1" defer></script>
+  <link rel="stylesheet" href="particle-gallery/home.css">
+    <script defer src="particle-gallery/gallery.js"></script>
+  <script defer src="particle-gallery/snap.js"></script><link rel="stylesheet" href="particle-gallery/project-transition.css">
+  <script defer src="particle-gallery/project-viewer.js"></script>
   </head>
   <body id="home">
     <a class="skip" href="#main-content">Skip to content</a>
-    <header class="site-header wrap">
-      <a class="wordmark" href="index.html" aria-label="AJ Mendes home"
-        >AJM<span class="orange">.</span></a
-      >
-      <nav aria-label="Main navigation">
-        <a href="index.html#projects">Work <span>06</span></a
-        ><a href="index.html#about">About</a
-        ><a href="index.html#contact">Let’s talk </a>
-      </nav>
-    </header>
     <main id="main-content">
-      <section class="hero wrap" aria-labelledby="hero-title">
-        <div class="hero-top">
-          <p class="eyebrow">
-            <span class="status-dot"></span> COMPUTER SCIENCE × REAL-WORLD
-            SYSTEMS
-          </p>
-          <span class="eyebrow hero-location">GOLDEN, COLORADO</span>
-        </div>
-        <div class="hero-grid">
-          <div class="hero-copy">
-            <h1 id="hero-title">
-              Curiosity.<br />Craft.<br /><span class="orange"
-                >Working code.</span
-              >
-            </h1>
-            <p class="hero-description">
-              I’m AJ Mendes. I build thoughtful software at the intersection of
-              security, data, and the real world.
-            </p>
-            <a class="pill dark" href="#projects">Explore my work </a>
-          </div>
-          <figure class="hero-art">
-            <img
-              src="assets/orbital-study.webp"
-              alt="Sculptural orange and titanium orbits surrounding an ivory sphere"
-              width="1024"
-              height="1024"
-              fetchpriority="high"
-            />
-            <figcaption>FIG. 01 — CONNECTED BY CURIOSITY</figcaption>
-          </figure>
-        </div>
-        <div class="hero-bottom">
-          <span class="hero-credentials"
-            >Colorado School of Mines
-            <span class="muted">/ B.S. Computer Science ’27</span><br />
-            <span class="muted">Minors: Military Science and Quantum Engineering | Cyber Defense Education Certificate</span></span
-          ><a
-            href="output/pdf/aj-mendes-resume.pdf"
-            target="_blank"
-            rel="noopener"
-            >View resume</a
-          >
-        </div>
+      <section class="atrium" aria-labelledby="hero-title">
+        <img class="atrium-image" src="assets/suspended-atrium.jpg" alt="" fetchpriority="high">
+        <header><a href="#home">AJM.</a><nav aria-label="Main navigation"><a href="#projects">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav></header>
+        <div class="atrium-title"><h1 id="hero-title">AJ Mendes</h1><p>Software engineer</p></div>
+        <div class="atrium-foot"><a href="#projects">Descend to selected work ↓</a><a href="output/pdf/aj-mendes-resume.pdf">View resume ↗</a></div>
       </section>
-      <section
-        class="work-section wrap"
-        id="projects"
-        aria-labelledby="work-title"
-      >
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">01 / SELECTED WORK</p>
-            <h2 id="work-title">
-              Ideas, put to work<span class="orange">.</span>
-            </h2>
-          </div>
-          <p>
-            A few things I’ve been building,<br />questioning, and figuring out.
-          </p>
-        </div>
-        <a href="acme-integration.html" class="featured project-link"
-          ><div class="feature-copy">
-            <span class="eyebrow"
-              ><span class="status-dot"></span> FEATURED PROJECT / 2026</span
-            >
-            <h3>Making manufacturing<br />make sense.</h3>
-            <p>
-              Connecting production data and procedure execution for an
-              aerospace manufacturing company.
-            </p>
-            <div class="tags">
-              <span>Systems integration</span><span>Python</span
-              ><span>Grafana</span>
-            </div>
-            <span class="text-link">Explore the project </span>
-          </div>
-          <div class="integration-art" aria-hidden="true">
-            <img
-              src="assets/concepts/eci/layered-system.png"
-              alt=""
-              loading="lazy"
-            />
-            <span class="integration-note eyebrow">CONCEPT VISUAL</span>
-          </div></a
-        >
-        <div class="project-grid">
-          <a href="secure-chat-app.html" class="project-link secure-chat-card"
-            ><div class="project-art chat-art" aria-hidden="true">
-              <img
-                src="assets/concepts/secure-chat/secure-enclave.png"
-                alt=""
-                loading="lazy"
-              />
-              <span class="art-caption">PRIVATE BY DESIGN</span>
-              <div class="chat-card-copy">
-                <h3>Secure Chat</h3>
-                <p>Private conversations<br />Thoughtful architecture</p>
-                <span class="eyebrow">PYTHON / SECURITY</span>
-              </div>
-              <span class="art-index">02 / 06</span>
-            </div>
-          </a
-          >
-          <a href="lls-project-card.html" class="project-link lls-project-card"
-            ><div class="project-art lls-art" aria-hidden="true">
-              <img
-                class="lls-concept-art"
-                src="assets/concepts/lls/knowledge-graph-purple-brain.png"
-                alt=""
-                loading="lazy"
-              />
-              <span class="art-caption">A STUDY SPACE, CONNECTED</span>
-              <div class="lls-card-copy">
-                <h3>Local Learning Studio</h3>
-                <p>A local-first space for connected study and practice.</p>
-                <span class="eyebrow">REACT / TYPESCRIPT</span>
-              </div>
-              <span class="art-index">03 / 06 · IN DEVELOPMENT</span>
-            </div>
-          </a
-          >
-          <a href="clue-game.html" class="project-link clue-card"
-            ><div class="project-art clue-art">
-              <img
-                class="clue-card-image"
-                src="assets/concepts/clue-game/mansion-card-v1.png"
-                alt=""
-                loading="lazy"
-              />
-              <div class="clue-card-copy">
-                <h3>ClueGame</h3>
-                <p>Graph-based rules, configurable boards, tested play.</p>
-                <span class="eyebrow">JAVA / SWING / JUNIT</span>
-              </div>
-              <span class="art-index">04 / 06</span>
-            </div>
-          </a
-          >
-          <a href="marketpulse-ai.html" class="project-link marketpulse-card"
-            ><div class="project-art ml-art">
-              <img
-                class="ml-concept-art"
-                src="assets/concepts/marketpulse/multiple-gates-network.png"
-                alt=""
-                loading="lazy"
-              />
-              <div class="ml-card-copy">
-                <h3>MarketPulse AI</h3>
-                <p>A laboratory for learning how models behave.</p>
-                <span class="eyebrow">PYTHON / MACHINE LEARNING</span>
-              </div>
-              <span class="art-index">05 / 06</span>
-            </div>
-          </a
-          >
-          <a href="call-for-fire-trainer.html" class="project-link fire-card"
-            ><div class="project-art fire-art">
-              <img
-                class="fire-concept-art"
-                src="assets/concepts/call-for-fire/call-for-fire-card-v1.png"
-                alt=""
-                loading="lazy"
-              />
-              <div class="fire-card-copy">
-                <h3>Call for Fire Trainer</h3>
-                <p>A focused practice loop with clear prompts and feedback.</p>
-                <span class="eyebrow">TRAINING SYSTEMS</span>
-              </div>
-              <span class="art-index">06 / 06</span>
-            </div>
-          </a
-          >
-        </div>
+      <section id="projects" class="sculptures" aria-label="Selected projects">
+        <div class="sculpture-stage"><canvas aria-hidden="true"></canvas></div>
+<article id="project-1"><div><small>01 / 06　 ·　 Systems integration</small><h2 data-project-title="acme-integration">Manufacturing integration</h2><p>Connecting production data and procedure execution for aerospace manufacturing.</p><a href="acme-integration.html">View project</a></div></article>
+<article id="project-2"><div><small>02 / 06　 ·　 Learning software</small><h2 data-project-title="lls-project-card">Local Learning Studio</h2><p>A local study workspace that connects course material, topics, and practice.</p><a href="lls-project-card.html">View project</a></div></article>
+<article id="project-3"><div><small>03 / 06　 ·　 Security</small><h2 data-project-title="secure-chat-app">Secure Chat</h2><p>Private conversations protected by end-to-end encryption.</p><a href="secure-chat-app.html">View project</a></div></article>
+<article id="project-4"><div><small>04 / 06　 ·　 Machine learning</small><h2 data-project-title="marketpulse-ai">MarketPulse AI</h2><p>Comparing models to understand how they behave on market data.</p><a href="marketpulse-ai.html">View project</a></div></article>
+<article id="project-5"><div><small>05 / 06　 ·　 Game development</small><h2 data-project-title="clue-game">ClueGame</h2><p>Graph-driven movement and deduction on a configurable game board.</p><a href="clue-game.html">View project</a></div></article>
+<article id="project-6"><div><small>06 / 06　 ·　 Learning tools</small><h2 data-project-title="call-for-fire-trainer">Call for Fire Trainer</h2><p>A focused environment for practice and review.</p><a href="call-for-fire-trainer.html">View project</a></div></article>
       </section>
       <section class="about-section" id="about">
         <div class="wrap about-grid">
           <div>
-            <p class="eyebrow">02 / THE PERSON BEHIND THE PROJECTS</p>
+            <p class="eyebrow">THE PERSON BEHIND THE PROJECTS</p>
             <h2>
-              Engineer’s mind.<br />Builder’s instinct<span class="orange"
-                >.</span
-              >
+              Engineer’s mind<br />Builder’s instinct
             </h2>
             <figure class="kinetic-figure" aria-hidden="true">
               <svg viewBox="0 0 320 230" fill="none">
@@ -284,7 +116,7 @@
         <div class="wrap skills-overview">
           <div>
             <span class="eyebrow">SOFTWARE ENGINEERING</span>
-            <h3>Build it thoughtfully.</h3>
+            <h3>Build it thoughtfully</h3>
             <p>
               Python · Java · TypeScript<br />Client-server systems · JUnit ·
               Testing
@@ -292,19 +124,19 @@
           </div>
           <div>
             <span class="eyebrow">SECURITY</span>
-            <h3>Understand the boundaries.</h3>
+            <h3>Understand the boundaries</h3>
             <p>RSA-OAEP · AES-GCM<br />Key management · Protocol design</p>
           </div>
           <div>
             <span class="eyebrow">DATA & RESEARCH</span>
-            <h3>Question the results.</h3>
+            <h3>Question the results</h3>
             <p>
               Clustering · Model evaluation<br />PCA · UMAP · t-SNE · ARI / NMI
             </p>
           </div>
           <div>
             <span class="eyebrow">REAL-WORLD SYSTEMS</span>
-            <h3>Connect theory to practice.</h3>
+            <h3>Connect theory to practice</h3>
             <p>
               Electrical schematics · Control panels<br />Client communication ·
               Team leadership
@@ -315,8 +147,8 @@
       <section class="experience-section wrap" id="experience">
         <div class="section-heading">
           <div>
-            <p class="eyebrow">03 / EXPERIENCE</p>
-            <h2>Different settings.<br />Same attention to detail.</h2>
+            <p class="eyebrow">EXPERIENCE</p>
+            <h2>Different settings<br />Same attention to detail</h2>
           </div>
         </div>
         <div class="experience-row">
@@ -366,9 +198,9 @@
       </section>
       <section class="contact-section" id="contact">
         <div class="wrap">
-          <p class="eyebrow">04 / WHAT’S NEXT?</p>
+          <p class="eyebrow">WHAT’S NEXT?</p>
           <div class="contact-heading">
-            <h2>Good things start<br />with a conversation.</h2>
+            <h2>Good things start<br />with a conversation</h2>
             <a
               class="contact-circle"
               href="mailto:ajmendes17@gmail.com"
@@ -428,5 +260,5 @@
       ><span>© 2026 AJ Mendes</span><a href="#home">Back to top</a>
     </footer>
     <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "07092e6aa0db47d29f91a6e14f4b2b43"}'></script>
-  </body>
+</body>
 </html>

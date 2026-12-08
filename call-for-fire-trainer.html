@@ -11,27 +11,39 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
-</head>
+<link rel="stylesheet" href="particle-gallery/project-transition.css">
+  <link rel="stylesheet" href="particle-gallery/case-hero.css">
+    <script defer src="particle-gallery/solid.js"></script>
+    <script defer src="particle-gallery/gallery.js"></script>
+  </head>
 <body id="home" class="project-detail-page">
     <a class="skip" href="#main-content">Skip to content</a>
     <header class="site-header wrap">
       <a class="wordmark" href="index.html" aria-label="AJ Mendes home">AJM<span class="orange">.</span></a>
       <nav aria-label="Main navigation">
-        <a href="index.html#projects">Work <span>06</span></a>
+        <a href="index.html#projects">Work</a>
         <a href="index.html#about">About</a>
         <a href="index.html#contact">Let’s talk</a>
       </nav>
     </header>
 
     <main id="main-content" tabindex="-1">
-    <section class="project-header">
+      <section class="case-particle-hero" aria-labelledby="case-title">
+        <div class="case-intro">
+          <a href="index.html#project-6">Back to selected work</a>
+          <p class="case-category">06 / 06　·　Learning tools</p>
+          <h1 id="case-title" data-project-title="call-for-fire-trainer">Call for Fire Trainer</h1>
+          <p class="case-deck">A private training aid designed to make structured practice more repeatable when instructors could not personally guide every learner through every session.</p>
+          <a class="case-read" href="#case-content">Explore the project ↓</a>
+        </div>
+        <canvas data-sculpture="5" aria-hidden="true"></canvas>
+      </section>
+      <section id="case-content" class="project-header">
         <div class="container">
-            <a href="index.html?project=3#projects" class="back-link">Back to Projects</a>
+
             <div class="project-header-layout">
                 <div class="project-header-content">
-                    <span class="project-category">Training Systems</span>
-                    <h1 class="project-main-title">Call for Fire Trainer</h1>
-                    <p class="project-subtitle">A private training aid designed to make structured practice more repeatable when instructors could not personally guide every learner through every session.</p>
+
                     <div class="project-header-tags">
                         <span class="tag">Training Aid</span>
                         <span class="tag">Dashboard UI</span>
@@ -72,8 +84,8 @@
                             <p>Understand the training outcome first, or examine the interaction and feedback decisions used to build it.</p>
                         </div>
                         <div class="perspective-toggle" role="tablist" aria-label="Call for Fire Trainer project perspective">
-                            <button type="button" class="perspective-toggle-btn active" role="tab" aria-selected="true" aria-controls="trainer-operator-perspective" data-perspective-target="operator"><span>01</span>Operator</button>
-                            <button type="button" class="perspective-toggle-btn" role="tab" aria-selected="false" aria-controls="trainer-builder-perspective" data-perspective-target="builder"><span>02</span>Builder</button>
+                            <button type="button" class="perspective-toggle-btn active" role="tab" aria-selected="true" aria-controls="trainer-operator-perspective" data-perspective-target="operator">Operator</button>
+                            <button type="button" class="perspective-toggle-btn" role="tab" aria-selected="false" aria-controls="trainer-builder-perspective" data-perspective-target="builder">Builder</button>
                         </div>
                     </div>
                     <div class="perspective-panels" aria-live="polite">
@@ -110,22 +122,18 @@
                     <h2 class="section-title">The Design Challenge</h2>
                     <div class="features-grid">
                         <div class="feature-item">
-                            <div class="feature-icon">01</div>
                             <h3>Scale Practice</h3>
                             <p>Create useful repetitions without requiring an instructor to be present for every attempt.</p>
                         </div>
                         <div class="feature-item">
-                            <div class="feature-icon">02</div>
                             <h3>Make Progress Visible</h3>
                             <p>Use clear states and feedback so learners can understand where they are in a practice cycle.</p>
                         </div>
                         <div class="feature-item">
-                            <div class="feature-icon">03</div>
                             <h3>Reduce Cognitive Load</h3>
                             <p>Keep the interface structured and focused so the learner can concentrate on the exercise.</p>
                         </div>
                         <div class="feature-item">
-                            <div class="feature-icon">04</div>
                             <h3>Protect Context</h3>
                             <p>Share the training concept and interaction design without publishing sensitive operational information.</p>
                         </div>

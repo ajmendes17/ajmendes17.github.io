@@ -18,6 +18,10 @@
     />
     <link rel="stylesheet" href="portfolio.css?v=15" />
     <script src="portfolio.js?v=1" defer></script>
+  <link rel="stylesheet" href="particle-gallery/project-transition.css">
+  <link rel="stylesheet" href="particle-gallery/case-hero.css">
+    <script defer src="particle-gallery/solid.js"></script>
+    <script defer src="particle-gallery/gallery.js"></script>
   </head>
   <body id="home">
     <a class="skip" href="#main-content">Skip to content</a>
@@ -26,19 +30,23 @@
         >AJM<span class="orange">.</span></a
       >
       <nav aria-label="Main navigation">
-        <a href="index.html#projects">Work <span>06</span></a
+        <a href="index.html#projects">Work</a
         ><a href="index.html#about">About</a
         ><a href="index.html#contact">Let’s talk </a>
       </nav>
     </header>
     <main id="main-content" class="acme-page wrap">
-      <a class="text-link" href="index.html#projects">Selected work</a>
-      <p class="eyebrow">CURRENT COURSE PROJECT / CSCI-370</p>
-      <h1>Making manufacturing<br />make sense<span class="orange">.</span></h1>
-      <p class="large-copy">
-        Connecting the plan to what’s happening on the floor.
-      </p>
-      <div class="acme-facts">
+      <section class="case-particle-hero" aria-labelledby="case-title">
+        <div class="case-intro">
+          <a href="index.html#project-1">Back to selected work</a>
+          <p class="case-category">01 / 06　·　Systems integration</p>
+          <h1 id="case-title" data-project-title="acme-integration">Manufacturing integration</h1>
+          <p class="case-deck">Connecting manufacturing orders to procedure execution so production teams can follow a job from plan to sign-off.</p>
+          <a class="case-read" href="#case-content">Explore the project ↓</a>
+        </div>
+        <canvas data-sculpture="0" aria-hidden="true"></canvas>
+      </section>
+      <div id="case-content" class="acme-facts">
         <div>
           <span class="eyebrow">CLIENT / INDUSTRY</span>
           <p>Aerospace manufacturing company</p>
@@ -99,5 +107,5 @@
       ><span>© 2026 AJ Mendes</span><a href="#home">Back to top</a>
     </footer>
     <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "07092e6aa0db47d29f91a6e14f4b2b43"}'></script>
-  </body>
+</body>
 </html>
