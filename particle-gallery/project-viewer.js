@@ -4,6 +4,7 @@
   const galleryURL = new URL(location.href);
   const homeURL = new URL(links[0].href);
   homeURL.pathname = homeURL.pathname.replace(/[^/]+$/, 'index.html');
+  homeURL.search = '';
   const galleryTitle = document.title;
   let frame, opener;
   const regularClick = e => e.button === 0 && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey;
@@ -11,7 +12,7 @@
   function close() {
     frame?.remove();
     frame = null;
-    document.documentElement.classList.remove('case-open','book-open');
+    document.documentElement.classList.remove('case-open','morph-open');
     for (const sibling of document.querySelectorAll('[data-viewer-inert]')) {
       sibling.inert = false;
       sibling.removeAttribute('data-viewer-inert');
@@ -22,18 +23,24 @@
     window.dispatchEvent(new Event('scroll'));
   }
 
-  function returnToGallery() {
+  async function returnToGallery() {
     const panel=frame;
     if(!panel || !panel.classList.contains('ready')) {close();return;}
     if(panel.classList.contains('leaving')) return;
     const pose={angle:0};
     panel.contentWindow.dispatchEvent(new CustomEvent('sculpture-return',{detail:pose}));
-    if (!pose.delay) document.documentElement.classList.remove('case-open');
+    if (!pose.delay && !pose.reassembled) document.documentElement.classList.remove('case-open');
     window.dispatchEvent(new CustomEvent('sculpture-return',{detail:pose}));
     if(matchMedia('(prefers-reduced-motion: reduce)').matches){close();return;}
     panel.classList.add('leaving');
+    if (pose.reassembled) {
+      // Keep the original gallery frame frozen until its exact pose is restored.
+      await pose.reassembled;
+      if (frame !== panel) return;
+      document.documentElement.classList.remove('morph-open');
+    }
     const animation=panel.animate([{opacity:1,offset:0},{opacity:1,offset:.36},{opacity:0}],
-      {duration:590,delay:pose.delay || 0,easing:'ease-in-out',fill:'forwards'});
+      {duration:pose.reassembled ? 380 : 590,delay:pose.delay || 0,easing:'ease-in-out',fill:'forwards'});
     animation.finished.then(()=>{if(frame===panel)close()},()=>{});
   }
 
@@ -67,8 +74,8 @@
         sibling.dataset.viewerInert = '';
       }
       document.documentElement.classList.add('case-open');
-      if (doc.querySelector('[data-particle-book]')) {
-        document.documentElement.classList.add('book-open');
+      if (doc.querySelector('[data-particle-book], .cover-art')) {
+        document.documentElement.classList.add('morph-open');
         const detail = {};
         window.dispatchEvent(new CustomEvent('sculpture-snapshot', {detail}));
         panel.contentWindow.dispatchEvent(new CustomEvent('sculpture-entry', {detail}));

@@ -6,22 +6,20 @@
     <title>Aerospace Manufacturing Integration — AJ Mendes</title>
     <meta
       name="description"
-      content="An active student-team project connecting Costpoint manufacturing data with Epsilon3 procedure execution for an aerospace manufacturing company."
+      content="I led a four-person team building Grafana dashboards and a reusable reporting framework for aerospace manufacturing project managers."
     />
-    <meta name="theme-color" content="#f3f0e8" />
+    <meta name="theme-color" content="#0d0b09" />
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;600;650;700&family=Manrope:wght@400;500;600;650;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;600;650;700&family=Manrope:wght@400;500;600;650;700;800&family=Newsreader:ital,opsz,wght@0,60,400;1,60,400&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="portfolio.css?v=15" />
-    <script src="portfolio.js?v=1" defer></script>
-  <link rel="stylesheet" href="particle-gallery/project-transition.css">
-  <link rel="stylesheet" href="particle-gallery/case-hero.css">
-    <script defer src="particle-gallery/solid.js"></script>
-    <script defer src="particle-gallery/gallery.js"></script>
+    <link rel="stylesheet" href="particle-gallery/project-transition.css" />
+    <link rel="stylesheet" href="manufacturing.css?v=12" />
+    <script defer src="manufacturing.js?v=gear2"></script>
   </head>
   <body id="home">
     <a class="skip" href="#main-content">Skip to content</a>
@@ -35,71 +33,130 @@
         ><a href="index.html#contact">Let’s talk </a>
       </nav>
     </header>
-    <main id="main-content" class="acme-page wrap">
-      <section class="case-particle-hero" aria-labelledby="case-title">
-        <div class="case-intro">
-          <a href="index.html#project-1">Back to selected work</a>
-          <p class="case-category">01 / 06　·　Systems integration</p>
-          <h1 id="case-title" data-project-title="acme-integration">Manufacturing integration</h1>
-          <p class="case-deck">Connecting manufacturing orders to procedure execution so production teams can follow a job from plan to sign-off.</p>
-          <a class="case-read" href="#case-content">Explore the project ↓</a>
+    <main id="main-content">
+      <section class="case-particle-hero cover" aria-labelledby="case-title">
+        <img class="cover-art" src="assets/gear-cover.webp" alt="" width="1774" height="887" fetchpriority="high" />
+        <div class="spread">
+          <div class="title-block">
+            <a class="folio" href="index.html#project-1">← Selected work</a>
+            <p class="kicker"><span>01 / 06</span> Systems integration</p>
+            <h1 id="case-title" data-project-title="acme-integration">Manufacturing <em>integration</em></h1>
+            <p class="deck">I led a four-person team that built Grafana dashboards for aerospace project managers and gave them the tools to build their own.</p>
+            <a class="read" href="#case-content"><span aria-hidden="true">↓</span> Read the case study</a>
+          </div>
+          <dl>
+            <div><dt>My role</dt><dd>Team lead &amp; client liaison</dd></div>
+            <div><dt>Industry</dt><dd>Aerospace manufacturing</dd></div>
+            <div><dt>Project year</dt><dd>2026</dd></div>
+          </dl>
         </div>
-        <canvas data-sculpture="0" aria-hidden="true"></canvas>
       </section>
-      <div id="case-content" class="acme-facts">
-        <div>
-          <span class="eyebrow">CLIENT / INDUSTRY</span>
-          <p>Aerospace manufacturing company</p>
-        </div>
-        <div>
-          <span class="eyebrow">MY ROLE</span>
-          <p>Development & client liaison</p>
-        </div>
-        <div>
-          <span class="eyebrow">STATUS</span>
-          <p>In development · 2026</p>
-        </div>
-      </div>
-      <div
-        class="acme-flow"
-        aria-label="Costpoint manufacturing data connects through ECI to Epsilon3 procedure execution"
-      >
-        <span>Costpoint<small>Manufacturing data</small></span
-        ><b>↔</b><span>ECI<small>Integration service</small></span
-        ><b>↔</b><span>Epsilon3<small>Procedure execution</small></span>
-      </div>
-      <article class="acme-story">
-        <h2>The problem</h2>
-        <p>
-          Manufacturing information lives across systems. Costpoint holds
-          manufacturing orders, parts, and purchasing data; Epsilon3 tracks
-          procedures, runs, and operator sign-offs. Program managers need a
-          traceable picture of progress without manually searching through each
-          system.
-        </p>
-        <h2>What we’re working toward</h2>
-        <p>
-          Our four-person student team is improving the integration service
-          between these tools. The aim is to help the aerospace manufacturing
-          company identify work that needs attention and give managers
-          trustworthy information about production.
-        </p>
-        <h2>My current focus</h2>
-        <p>
-          My technical focus is organizing Epsilon3 sign-off records into a
-          run-step timeline, calculating elapsed durations, and exposing that
-          information through an API and Grafana. As client liaison, I also
-          consolidate questions and updates so the team’s work stays connected
-          to client feedback.
-        </p>
-        <h2>Being precise about progress</h2>
-        <p>
-          This is an active development project. Elapsed time between completion
-          events is not the same as hands-on labor time. Dashboard work, broader
-          alerts, and other proposed workflows should be understood as
-          development goals, with scope and live validation still evolving.
-        </p>
-        <a class="pill dark" href="index.html#contact">Talk about the work</a>
+      <article class="spread" id="case-content">
+        <section class="opening" aria-labelledby="order-title">
+          <figure>
+            <img src="assets/gear-plate.webp" alt="Exploded illustration of a bearing, planetary gears and outer housing" width="1536" height="1024" />
+            <figcaption>Planetary gear assembly <i>Illustrative example</i></figcaption>
+          </figure>
+          <div>
+            <p class="kicker">Leading development</p>
+            <h2 id="order-title">Which jobs need attention today?</h2>
+            <p>Costpoint held the manufacturing orders. Epsilon3 recorded what happened on the floor. A project manager looking at a stalled job needed to know when work paused, what the team had finished and how current the records were.</p>
+            <p>As client liaison, I ran regular demos and refinement meetings with project managers. I brought their questions back to our team, set development priorities and showed the managers what changed in the next demo.</p>
+          </div>
+        </section>
+        <section id="dashboards" class="ledger" aria-labelledby="ledger-title">
+          <div class="stage">
+            <header>
+              <h2 id="ledger-title">Five views of the floor</h2>
+              <p class="kicker">Grafana / Illustrative data</p>
+            </header>
+            <p>We built a set of linked dashboards. A manager could start with the full queue, open a single run and compare it with earlier runs of the same procedure.</p>
+            <div class="walkthrough">
+              <div class="view">
+                <h3><span>Operations Overview</span>Where should I start?</h3>
+                <p>The queue brought paused jobs, progress and the last recorded activity together. A manager could open a paused run directly from the list.</p>
+                <table class="graphic">
+                  <thead><tr><th>Run</th><th>Steps</th><th>State</th></tr></thead>
+                  <tbody>
+                    <tr><td>A17</td><td>8 of 12</td><td class="flag">Paused</td></tr>
+                    <tr><td>A18</td><td>6 of 12</td><td>Running</td></tr>
+                    <tr><td>A19</td><td>3 of 12</td><td>Running</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="view">
+                <h3><span>Run Detail</span>What happened before the pause?</h3>
+                <p>We put step sign-offs and revocations on the same timeline as pauses and resumes. Here, the operator signed off on step eight a second time before the pause.</p>
+                <div class="graphic">
+                  <p class="caption">Run A17 <span>Activity log</span></p>
+                  <ol class="events">
+                    <li><time>09:10</time>Step 8 signed off</li>
+                    <li><time>09:14</time>Sign-off revoked</li>
+                    <li><time>09:21</time>Step 8 signed off</li>
+                    <li class="flag"><time>09:26</time>Run paused</li>
+                  </ol>
+                </div>
+              </div>
+              <div class="view">
+                <h3><span>Procedure Comparison</span>Was that pause unusual?</h3>
+                <p>Managers could compare completed pauses across runs with enough history. We counted recorded pause and resume pairs. A gap between sign-offs alone couldn’t tell us whether someone was working or waiting.</p>
+                <div class="graphic">
+                  <p class="caption">Recorded pause time <span>Minutes</span></p>
+                  <ul class="comparison">
+                    <li>A14 <span><i style="width:25%"></i></span>12</li>
+                    <li class="flag">A15 <span><i style="width:100%"></i></span>48</li>
+                    <li>A16 <span><i style="width:37.5%"></i></span>18</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="view">
+                <h3><span>Matching Run Breakdown</span>Which other jobs used this procedure?</h3>
+                <p>This view kept related runs discoverable even when their histories were incomplete. Managers could inspect an individual record without treating it as a valid timing comparison.</p>
+                <div class="graphic">
+                  <p class="caption">Procedure <span>Run history</span></p>
+                  <div class="matches">
+                    <span>Gear assembly</span>
+                    <ul>
+                      <li>A13 <span class="flag">Partial</span></li>
+                      <li>A14 <span>Complete</span></li>
+                      <li>A15 <span>Complete</span></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+              <div class="view">
+                <h3><span>Reporting Freshness</span>How current is this information?</h3>
+                <p>A successful sync can copy old data. By showing when each stage last ran, we made it possible to spot a stale source even when the reporting database had just updated.</p>
+                <div class="graphic">
+                  <p class="caption">Time since last update <span>As of noon</span></p>
+                  <ul class="clocks">
+                    <li class="flag"><span class="dial" style="--hour:240deg;--minute:0deg" aria-hidden="true"></span>Source snapshot<strong>4 hours</strong></li>
+                    <li><span class="dial" style="--hour:359deg;--minute:348deg" aria-hidden="true"></span>Reporting sync<strong>2 minutes</strong></li>
+                    <li><span class="dial" style="--hour:359.75deg;--minute:357deg" aria-hidden="true"></span>Collector heartbeat<strong>30 seconds</strong></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section id="framework" class="contribution" aria-labelledby="role-title">
+          <div><p class="kicker">The reporting framework</p><h2 id="role-title">Who builds the <em>next dashboard?</em></h2></div>
+          <div>
+            <p>We wanted project managers with less programming experience to be able to answer new questions themselves. We gave them a shared set of reporting views in PostgreSQL and a read-only connection in Grafana.</p>
+            <p>For example, a manager building a dashboard around one procedure could reuse the run records and pause calculations we’d already prepared. They could choose what to display in Grafana without writing a new Epsilon3 integration or changing production records.</p>
+          </div>
+        </section>
+        <section class="infrastructure" aria-labelledby="systems-title">
+          <p class="kicker">Systems engineering</p>
+          <h2 id="systems-title">Keeping the services in sync</h2>
+          <p>One of our biggest engineering challenges was getting the services on our virtual machines to agree on what data was available and when it had changed.</p>
+          <ol>
+            <li><h3>Collect</h3><p>Our Python and FastAPI service linked Costpoint orders to Epsilon3 procedure runs. A collector saved run summaries and event histories in PostgreSQL.</p></li>
+            <li><h3>Prepare</h3><p>We used Alembic to version database changes. A separate worker copied the records needed for reporting into a second PostgreSQL database, where Grafana could query them.</p></li>
+            <li><h3>Monitor</h3><p>Prometheus tracked API calls, failures and collection health. We used those metrics to investigate service problems when the records in Grafana looked out of date.</p></li>
+          </ol>
+          <a class="contact" href="index.html#contact">Talk about the work</a>
+        </section>
       </article>
     </main>
     <footer class="wrap site-footer">

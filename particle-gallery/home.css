@@ -1,4 +1,4 @@
-.book-open #project-2 > div { visibility: hidden; }
+.morph-open :is(#project-1, #project-2) > div { visibility: hidden; }
 .orbit {
   --accent: #ff8d51;
   --gutter: 5.5vw;
