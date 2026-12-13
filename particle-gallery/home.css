@@ -1,14 +1,218 @@
-.atrium {position:relative;isolation:isolate;height:100svh;min-height:400px;overflow:hidden;background:#171615;color:#fff5e8}
-.atrium-image {position:absolute;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:65% center;transform:scale(var(--zoom,1.03));transform-origin:68% 85%}
-.atrium:before {content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#110f0d66,transparent 67%),linear-gradient(0deg,#100e0caa,transparent 24%)}
-.atrium header,.atrium-foot {position:absolute;left:5vw;right:5vw;display:flex;align-items:center;justify-content:space-between;padding:20px 0}
-.atrium header {border-bottom:1px solid #ffffff55}
-.atrium header>a {font-weight:800;font-size:24px}
-.atrium nav {display:flex;gap:24px}
-.atrium a {color:inherit}.atrium-foot {bottom:0}
-.atrium-title {position:absolute;left:5vw;bottom:19%}
-.atrium-title h1 {color:inherit;margin:0;font:500 clamp(64px,10vw,160px)/1 'Manrope',sans-serif;letter-spacing:-.075em}
-.atrium-title p {font-size:clamp(20px,2.3vw,38px);color:inherit;margin:.3em 0}
+.book-open #project-2 > div { visibility: hidden; }
+.orbit {
+  --accent: #ff8d51;
+  --gutter: 5.5vw;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100svh;
+  min-height: 400px;
+  padding: clamp(20px, 4.5svh, 56px) var(--gutter);
+  overflow: hidden;
+  color: #fffaf3;
+  background: #000;
+}
+.orbit-sky,
+.orbit-sky::after,
+.orbit-earth,
+.orbit-stars,
+.orbit-craft video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.orbit-sky { z-index: -1; }
+.orbit-earth {
+  top: 5%;
+  object-fit: cover;
+  object-position: 82% 58%;
+}
+.orbit-sky::after {
+  content: "";
+  background: linear-gradient(0deg, rgba(1, 4, 10, .76), transparent 20%);
+}
+.orbit-craft {
+  position: absolute;
+  left: 74%;
+  top: 37%;
+  width: min(46vw, 80svh);
+  transform: translate(-50%, -50%);
+  mix-blend-mode: screen;
+  transition: translate 1.2s cubic-bezier(.22, .7, .2, 1);
+  animation: orbital-drift 17s ease-in-out infinite alternate paused;
+}
+.orbit-stars {
+  height: 68%;
+  mask-image: linear-gradient(black 65%, transparent);
+}
+.orbit-stars::before,
+.orbit-stars::after {
+  content: "";
+  position: absolute;
+}
+.orbit-stars::before {
+  width: 1.5px;
+  height: 1.5px;
+  border-radius: 50%;
+  box-shadow: var(--sky-points);
+  animation: starlight 12s ease-in-out infinite alternate paused;
+}
+.orbit-stars::after {
+  top: 18%;
+  left: 48%;
+  width: clamp(60px, 9vw, 160px);
+  height: 1px;
+  background: linear-gradient(90deg, #fff, #8ac3ff77 15%, transparent);
+  transform-origin: left;
+  rotate: -24deg;
+  opacity: 0;
+  animation: meteor 12s 2s ease-in infinite paused;
+}
+.is-running .orbit-craft,
+.is-running .orbit-stars::before,
+.is-running .orbit-stars::after { animation-play-state: running; }
+.orbit.is-paused .orbit-craft { transition: none; }
+@keyframes orbital-drift {
+  from { transform: translate(-52%, -47%) rotate(-3deg); }
+  to { transform: translate(-48%, -53%) rotate(4deg); }
+}
+@keyframes starlight {
+  from { opacity: .48; transform: translate(-1vw, 1svh); }
+  to { opacity: .95; transform: translate(1vw, -1svh); }
+}
+@keyframes meteor {
+  0% { transform: translateX(0) scaleX(.1); opacity: 0; }
+  2% { opacity: .84; }
+  6%, 100% { transform: translateX(-22vw) scaleX(1); opacity: 0; }
+}
+.orbit-craft img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 20 / 13;
+}
+.orbit-craft video { opacity: 0; }
+.orbit-craft.is-playing video { opacity: 1; }
+.orbit-craft.is-playing img { visibility: hidden; }
+.orbit header,
+.orbit nav,
+.orbit-foot,
+.orbit-foot a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.orbit-logo {
+  font: 800 30px/1 var(--display);
+  letter-spacing: -.03em;
+}
+.orbit-logo span { color: var(--accent); }
+.orbit nav {
+  gap: clamp(24px, 3.3vw, 65px);
+  font-size: 15px;
+  font-weight: 500;
+}
+.orbit nav a { padding: 10px 0; }
+.orbit nav .orbit-resume {
+  padding: 9px 23px;
+  border: 1px solid #ffffff8c;
+  border-radius: 30px;
+}
+.orbit a:focus-visible,
+.orbit button:focus-visible { outline-color: var(--accent); }
+.orbit nav a:hover { color: var(--accent); }
+.orbit nav .orbit-resume:hover,
+.orbit-foot a:hover .orbit-ring,
+button.orbit-ring:hover {
+  color: #0b0c10;
+  background: #fffaf3;
+  border-color: #fffaf3;
+}
+.orbit-title { margin-bottom: 10svh; }
+.orbit-title h1 {
+  margin-left: -.045em;
+  font-size: min(9.5vw, 19svh);
+  letter-spacing: -.047em;
+  word-spacing: .035em;
+  font-weight: 500;
+  line-height: 1.04;
+}
+.orbit-title h1::first-letter { letter-spacing: -.005em; }
+.orbit-title p {
+  display: flex;
+  align-items: center;
+  gap: .75em;
+  margin-top: 1.1em;
+  font-size: clamp(19px, 1.95vw, 36px);
+  line-height: 1.2;
+  letter-spacing: -.025em;
+  color: #e1e0df;
+}
+.orbit-title p::before {
+  content: "";
+  width: 1.7em;
+  height: 2px;
+  background: var(--accent);
+}
+.orbit-foot a { gap: 15px; font-size: 15px; font-weight: 500; }
+.orbit-ring {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  color: inherit;
+  background: #0003;
+  border: 1px solid #ffffff8c;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.orbit-ring[hidden],
+.orbit-play,
+.orbit.is-paused .orbit-pause { display: none; }
+.orbit.is-paused .orbit-play { display: block; }
+.orbit-ring svg { width: 21px; }
+button.orbit-ring svg { width: 17px; }
+.orbit nav a,
+.orbit-ring { transition: color .2s, background-color .2s, border-color .2s; }
+
+@media (max-aspect-ratio: 1/1) {
+  .orbit { min-height: 520px; padding-block: clamp(18px, 3.5svh, 32px); }
+  .orbit-earth {
+    top: auto;
+    height: 74%;
+    object-position: 84% bottom;
+  }
+  .orbit-title {
+    position: absolute;
+    top: 18%;
+    margin-bottom: 0;
+  }
+  .orbit-title h1 { font-size: min(16vw, 12svh); }
+  .orbit-title p { margin-top: .85em; font-size: clamp(18px, 4vw, 27px); }
+  .orbit-craft { top: 50%; left: 54%; width: min(90vw, 60svh); }
+}
+@media (max-width: 700px) {
+  .orbit-logo { font-size: 24px; }
+  .orbit nav { font-size: 13px; gap: 4vw; }
+  .orbit nav .orbit-resume { padding: 7px 13px; }
+  .orbit-foot a { font-size: 14px; gap: 12px; }
+  .orbit-ring { width: 44px; height: 44px; }
+}
+@media (max-width: 365px) {
+  .orbit nav { gap: 3vw; }
+  .orbit nav .orbit-resume { padding-inline: 8px; }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .orbit { min-height: 320px; padding-block: 14px; }
+  .orbit-title h1 { font-size: 9vw; }
+  .orbit-title p { margin-top: .6em; font-size: 17px; }
+  .orbit-craft { top: 42%; width: min(43vw, 75svh); }
+}
+
 .sculptures {position:relative;background:radial-gradient(ellipse at 72% 45%,#282723,#141615 68%);color:#f2ebde}
 .sculpture-stage {position:sticky;z-index:1;top:0;height:100svh;margin-bottom:-100svh;pointer-events:none}
 .sculpture-stage canvas {position:absolute;right:var(--sculpture-right);width:var(--sculpture-width);height:var(--sculpture-height);top:var(--sculpture-top)}
@@ -18,7 +222,7 @@
 .sculptures h2 {color:inherit;font:500 clamp(40px,5vw,86px)/1 'Manrope',sans-serif;letter-spacing:-.06em;margin:.35em 0}
 .sculptures p {max-width:36ch;color:#d2cfc6}
 .sculptures article a {display:inline-block;color:#ffbd91;margin-top:14px;text-decoration:underline;text-underline-offset:6px}
-@media(max-width:700px){.sculptures article{align-content:start;padding-top:54svh}.sculptures article div{max-width:100%}.atrium-foot{font-size:13px}}
+@media(max-width:700px){.sculptures article{align-content:start;padding-top:54svh}.sculptures article div{max-width:100%}}
 /* Align direct project links with the same resting position as a gesture. */
 #projects, .sculptures article {scroll-margin-top:-35px}
 .sculpture-stage canvas {mask-image:linear-gradient(to bottom,transparent,#000 12%,#000 95%,transparent),linear-gradient(to right,transparent,#000 12%,#000 88%,transparent);mask-composite:intersect}

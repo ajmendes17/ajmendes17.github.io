@@ -167,6 +167,12 @@ addEventListener('pointermove', event => {
 addEventListener('pointerout', event => { if (!event.relatedTarget) releasePointer(); });
 addEventListener('blur', releasePointer);
 let angle=0, previousTime=0, focusSpread=0;
+// The viewer freezes this frame while a case study is open. Copy it so the
+// receiving page can reuse the same particles, including pointer displacement.
+if (!isCase) addEventListener('sculpture-snapshot', ({detail}) => {
+  const {left, top} = canvas.getBoundingClientRect();
+  Object.assign(detail, {left, top, angle, projected: projected.slice(), palette});
+});
 // Keep the turntable orientation through a same-tab project navigation.
 try {
   const key='sculpture-entry';
@@ -463,7 +469,7 @@ function draw(now) {
   if(isCase)paintFusionGlow(width,height,fusion);
   if(spinning) requestDraw();
   const hint=document.querySelector('body > footer:not(.site-footer)');
-  if(!isCase && hint && !document.querySelector('.atrium')) hint.hidden=progress>chapters.length-1.04;
+  if(!isCase && hint && !document.querySelector('.orbit')) hint.hidden=progress>chapters.length-1.04;
 }
 function requestDraw(){if(!scheduled){scheduled=true;requestAnimationFrame(draw)}}
 addEventListener('scroll',requestDraw,{passive:true});
@@ -471,12 +477,4 @@ addEventListener('resize',requestDraw);
 reduced.addEventListener('change',()=>{previousTime=0;requestDraw()});
 document.addEventListener('visibilitychange',()=>{previousTime=0;requestDraw()});
 requestDraw();
-const atrium=document.querySelector('.atrium');
-if(atrium){
-  const updateAtrium=()=>atrium.style.setProperty('--zoom',reduced.matches?1:1.03+.32*Math.min(1,scrollY/atrium.offsetHeight));
-  addEventListener('scroll',updateAtrium,{passive:true});
-  reduced.addEventListener('change',updateAtrium);
-  updateAtrium();
-}
-
 })();

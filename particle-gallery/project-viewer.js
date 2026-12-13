@@ -11,7 +11,7 @@
   function close() {
     frame?.remove();
     frame = null;
-    document.documentElement.classList.remove('case-open');
+    document.documentElement.classList.remove('case-open','book-open');
     for (const sibling of document.querySelectorAll('[data-viewer-inert]')) {
       sibling.inert = false;
       sibling.removeAttribute('data-viewer-inert');
@@ -28,12 +28,12 @@
     if(panel.classList.contains('leaving')) return;
     const pose={angle:0};
     panel.contentWindow.dispatchEvent(new CustomEvent('sculpture-return',{detail:pose}));
-    document.documentElement.classList.remove('case-open');
+    if (!pose.delay) document.documentElement.classList.remove('case-open');
     window.dispatchEvent(new CustomEvent('sculpture-return',{detail:pose}));
     if(matchMedia('(prefers-reduced-motion: reduce)').matches){close();return;}
     panel.classList.add('leaving');
     const animation=panel.animate([{opacity:1,offset:0},{opacity:1,offset:.36},{opacity:0}],
-      {duration:590,easing:'ease-in-out',fill:'forwards'});
+      {duration:590,delay:pose.delay || 0,easing:'ease-in-out',fill:'forwards'});
     animation.finished.then(()=>{if(frame===panel)close()},()=>{});
   }
 
@@ -53,7 +53,13 @@
         location.assign(url.href);
         return;
       }
-      if (push) history.pushState({casePath:url.pathname}, '', url.href);
+      if (push) {
+        // The gallery can advance several chapters without changing #projects.
+        // Back must target the chapter that opened the viewer.
+        const chapter = link.closest('article').id;
+        history.replaceState(history.state, '', '#' + chapter);
+        history.pushState({casePath:url.pathname}, '', url.href);
+      }
       document.title = doc.title;
       for (const sibling of document.body.children) {
         if (sibling === panel || sibling.inert || sibling.tagName === 'SCRIPT') continue;
@@ -61,6 +67,12 @@
         sibling.dataset.viewerInert = '';
       }
       document.documentElement.classList.add('case-open');
+      if (doc.querySelector('[data-particle-book]')) {
+        document.documentElement.classList.add('book-open');
+        const detail = {};
+        window.dispatchEvent(new CustomEvent('sculpture-snapshot', {detail}));
+        panel.contentWindow.dispatchEvent(new CustomEvent('sculpture-entry', {detail}));
+      }
       doc.addEventListener('click', event => {
         const anchor = event.target.closest('a[href]');
         if (!anchor || !regularClick(event) || anchor.target === '_blank' || anchor.hasAttribute('download')) return;

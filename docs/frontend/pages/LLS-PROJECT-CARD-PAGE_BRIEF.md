@@ -1,46 +1,13 @@
-# Local Learning Studio graph-led project preview
+# Local Learning Studio
 
-## Page
+The second selected project opens at `lls-project-card.html` or inside the homepage gallery. The book illustration and animated motes introduce a personal study workspace in development. The hero offers a motion toggle and direct access to the study notebook.
 
-**Name:** Local Learning Studio graph-led project preview
-**Route:** `lls-project-card.html`
-**Surface:** Local-only portfolio review page; not linked from the public homepage
-**Users:** AJ reviewing an expressive, interactive project presentation before deciding how LLS should appear in selected work.
+The notebook follows a sample graph theory lesson. Select linked notes, try a weighted path question, then see the activity and review suggestion change. These are illustrative interactions held in page memory. They do not connect to private student records or represent measured mastery.
 
-## Primary task
+Keep source links, reviewable course maps, saved lessons, practice evidence, optional one-way Obsidian export and local storage distinct from cloud model processing through authenticated Codex. Preserve the project number, status, implementation details and return to the same gallery position.
 
-Understand the LLS learning workflow and explore how its connected features fit together, while recognizing that the project is in development.
+Read now and natural completion leave the same HTML in place. Replay only affects the reveal. Reduced motion and JavaScript-free visits show the finished notebook, with the worked answer available without scripting. Check narrow screens, keyboard selection, hint use, the gallery return and direct entry.
 
-## Information hierarchy
+When entered from the gallery, the stack uses the last projected particle positions and colors. Match bands of particles to the illuminated paper, let the open-book silhouette resolve, then blend in the illustration. Returning from the top reverses the handoff. Reduced motion skips the handoff entirely.
 
-1. Establish LLS as an in-development study workspace.
-2. Use an Obsidian-inspired network graph as the visual and navigational anchor, with Brain at its center.
-3. Let graph selections change the adjacent summary panel in place without scrolling or moving the graph.
-4. Keep complete readable sections available in a secondary disclosure and without JavaScript.
-5. Provide a return link to the current portfolio.
-
-## Content boundaries
-
-- Describe LLS as a personal, local-first study workspace.
-- Only name features supported in the current project summary: course materials and source links, course maps, lessons, practice, progress evidence, and optional Obsidian export.
-- Keep “in development” visible; do not imply a public release or a hosted multi-user service.
-- Explain that AI work uses the learner’s authenticated Codex installation and that progress indicators are not calibrated mastery estimates.
-- Explain that the app is the workspace and Obsidian is an optional, one-way export destination; do not say Obsidian hosts LLS.
-- Use an Obsidian-inspired dark network of linked note-like dots with a few labeled hubs; do not imply this is a screenshot of a real Obsidian vault.
-
-## Visual and interaction direction
-
-- Reuse the portfolio’s ivory, charcoal, burnt-orange, Manrope, and DM Sans system.
-- Use semantic links for graph selection and anchor fallback, visible focus, and synchronized selected states.
-- Keep the graph and detail panel together in the primary view; all six long-form sections remain available in a disclosure.
-- Keep the page responsive without hover-dependent content.
-- Honor reduced-motion preferences and preserve a conventional section index as a recovery path.
-- Keep this route out of public homepage navigation until approved.
-
-## Review checks
-
-- [ ] Desktop and mobile knowledge graph and detail panel are readable.
-- [ ] Graph selection, scrolling section, and section index stay synchronized.
-- [ ] In-development status is easy to notice.
-- [ ] LLS copy stays within verified current scope.
-- [ ] No horizontal overflow at narrow widths.
+Direct visits assemble three rotating particle books before the open-book reveal. A small embedded sample supports browsers that block canvas pixel reads on file URLs. The notebook uses three columns on wide screens. Labeled cursors draw the figures and trace the actual text lines, leaving the same reading layout behind. These agents illustrate the assembly of the page and do not represent live model activity.
