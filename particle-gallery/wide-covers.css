@@ -1,0 +1,48 @@
+/* Keep the cover and its gallery chapter on the same reading axis. */
+@media (min-width: 1200px) and (aspect-ratio > 6/5) {
+  :root {
+    --cover-width: min(88%, 120rem);
+    --cover-inset: max(6%, 50% - 60rem);
+    --cover-label: clamp(.8rem, .72vw, 1rem);
+    --cover-control: clamp(1rem, .88vw, 1.25rem);
+  }
+  .site-header.wrap, .cover .spread {
+    width: var(--cover-width);
+    max-width: none;
+  }
+  .case-particle-hero h1 {
+    font: 400 clamp(4.5rem, min(6.1vw, 11svh), 8rem)/1.01 Newsreader, Georgia, serif;
+    font-variation-settings: "opsz" 36;
+    letter-spacing: -.02em;
+    margin: .25em 0 .24em -.035em;
+  }
+  .case-particle-hero .deck {
+    font-size: clamp(1.125rem, 1.22vw, 1.625rem);
+    line-height: 1.5;
+    max-width: min(39ch, 38vw);
+    text-wrap: pretty;
+    margin: 0;
+  }
+  .case-particle-hero :is(.read,.open) {
+    font-size: var(--cover-control);
+    margin-top: 1.8em;
+  }
+  .site-header nav a, .cover .folio, .case-particle-hero :is(.back,#replay-book) {
+    font-size: clamp(.94rem, .82vw, 1.125rem);
+  }
+  .cover :is(.kicker,dt), .intro .folio, .base .folio { font-size: var(--cover-label) }
+  .cover .kicker { margin-bottom: 0 }
+  .cover dl { font-size: var(--cover-control); gap: min(8vw, 12rem) }
+  .cover::after {
+    background: linear-gradient(90deg, #0b0907 0%, #0b0907ed 30%, #0b0907bb 46%, transparent 66%),
+      linear-gradient(#090704da, transparent 26% 63%, #090704f0 98%);
+  }
+  .case-particle-hero:has(.library) { padding-inline: var(--cover-inset) }
+  .library {
+    width: min(84vw, 155svh, 115rem);
+    right: max(0px, 50% - 69rem);
+    mask-image: linear-gradient(to right, transparent, #000 28% 94%, transparent),
+      linear-gradient(transparent, #000 15% 87%, transparent);
+  }
+  .brand { font-size: 37px }
+}

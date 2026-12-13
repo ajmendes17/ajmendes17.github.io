@@ -228,3 +228,12 @@ button.orbit-ring svg { width: 17px; }
 .sculpture-stage canvas {mask-image:linear-gradient(to bottom,transparent,#000 12%,#000 95%,transparent),linear-gradient(to right,transparent,#000 12%,#000 88%,transparent);mask-composite:intersect}
 /* The sticky stage overlaps the chapters but must end at the About boundary. */
 .sculptures {overflow:clip;isolation:isolate}
+
+@media (min-width:1440px) {
+  .sculptures article {padding-inline:max(6%, 50% - 60rem);font-size:clamp(1.125rem,1vw,1.5rem)}
+  .sculptures article div {max-width:min(40vw,54rem)}
+  .sculptures h2 {font-size:clamp(4.5rem,5vw,6.5rem);letter-spacing:-.035em;line-height:1.05;text-wrap:balance}
+  .sculptures small {font-size:clamp(.8rem,.72vw,1rem)}
+  .sculptures p {max-width:40ch;text-wrap:pretty}
+  .sculpture-stage canvas {width:min(58vw,80rem);right:max(2vw,50% - 66rem)}
+}
