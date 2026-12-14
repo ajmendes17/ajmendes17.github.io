@@ -1,8 +1,11 @@
-// Capture gestures only while the viewport is moving between project pages.
+// One gesture per project or satellite view. Release native scrolling at the bio.
 (() => {
   const pages = [...document.querySelectorAll('article[id^="project-"]')];
   if (!pages.length) return;
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const assembly = document.querySelector('.assembly');
+  const stage = assembly?.querySelector('.assembly-stage');
+  const bio = document.getElementById('about');
   let moving = false;
   let lastWheel = -Infinity;
   let consumed = false;
@@ -10,24 +13,43 @@
   let frame = 0;
 
   function destination(direction) {
-    const first = pages[0].getBoundingClientRect();
-    const last = pages.at(-1).getBoundingClientRect();
-    if (first.top > innerHeight * .55 || last.top < -2) return null;
-    const candidates = direction > 0 ? pages : [...pages].reverse();
-    return candidates.find(page => direction * page.getBoundingClientRect().top > 2);
+    const projects = pages.map(page => page.getBoundingClientRect().top);
+    if (projects[0] > innerHeight * .55) return null;
+    const last = projects.at(-1);
+    const live = stage && assembly.classList.contains('live');
+    if (live) {
+      const rect = assembly.getBoundingClientRect();
+      const travel = rect.height - stage.offsetHeight;
+      const count = assembly.querySelectorAll('.assembly-notes > div').length;
+      const end = rect.top + travel;
+      const exit = bio ? bio.getBoundingClientRect().top : end;
+      // Don't intercept normal scrolling below the sequence.
+      if (exit < -2 || (direction > 0 && end < -2)) return null;
+      // Use the same sticky travel as assembly.js, including after a resize.
+      const stops = Array.from({length:count}, (_,i) => rect.top + travel*i/(count-1));
+      if (bio) stops.push(exit);
+      if (direction < 0) stops.reverse();
+      if (direction < 0 || last <= 2) {
+        const offset = stops.find(y => direction*y > 2);
+        if (offset !== undefined) return {offset, duration:560};
+      }
+    } else if (last < -2) return null;
+
+    if (direction < 0) projects.reverse();
+    const offset = projects.find(y => direction*y > 2);
+    return offset === undefined ? null : {offset, duration:880};
   }
 
   function stop() {
     cancelAnimationFrame(frame);
     moving = false;
   }
-  function advance(page) {
+  function advance({offset, duration}) {
     const start = scrollY;
-    const offset = page.getBoundingClientRect().top;
     const began = performance.now();
     moving = true;
     function step(now) {
-      const t = motion.matches ? 1 : Math.min(1, (now - began) / 880);
+      const t = motion.matches ? 1 : Math.min(1, (now - began) / duration);
       const eased = t * t * (3 - 2 * t);
       scrollTo({top: start + offset * eased, behavior: 'instant'});
       if (t < 1) frame = requestAnimationFrame(step);
@@ -80,14 +102,16 @@
     swipe = false;
   }, {passive:true});
   addEventListener('keydown', event => {
-    if (event.altKey || event.ctrlKey || event.metaKey || event.target.matches('input,textarea,select,button,[contenteditable=true]')) return;
+    const chapterArrow = event.target.closest('.assembly-steps') && ['ArrowUp','ArrowDown','PageUp','PageDown'].includes(event.key);
+    if (event.altKey || event.ctrlKey || event.metaKey || !chapterArrow && event.target.matches('input,textarea,select,button,[contenteditable=true]')) return;
     const direction = {ArrowDown:1,PageDown:1,ArrowUp:-1,PageUp:-1,' ':event.shiftKey?-1:1}[event.key];
-    if (!direction) {stop();return;}
+    if (!direction) return;
     const target = destination(direction);
     if (!moving && !target) return;
     event.preventDefault();
     if (!moving && !event.repeat) advance(target);
   });
+  addEventListener('touchcancel', () => { swipe = false; });
   addEventListener('resize', stop);
   addEventListener('pointerdown', stop);
 })();

@@ -1,0 +1,85 @@
+.assembly {
+  --copper:#ffab72;
+  --edge:clamp(24px,6vw,130px);
+  color:#f5efe4;background:#0c1117;
+  scroll-margin-top:-35px;
+}
+.assembly-stage {
+  position:relative;isolation:isolate;overflow:hidden;
+  max-width:2400px;margin:auto;padding:44px var(--edge);
+  background:radial-gradient(ellipse 53% 65% at 71% 50%,#223449 0%,transparent 98%);
+}
+.assembly-stage::before {
+  content:"";position:absolute;inset:0;z-index:-1;opacity:.13;
+  background-image:linear-gradient(#8faac263 1px,transparent 1px),linear-gradient(90deg,#8faac263 1px,transparent 1px);
+  background-size:64px 64px;mask-image:radial-gradient(ellipse at 72% 50%,#000,transparent 75%);
+}
+.assembly-top,.assembly-bottom {display:flex;align-items:center;justify-content:space-between}
+.assembly-top {padding-bottom:18px;border-bottom:1px solid #dae8ff36}
+.assembly-top h2 {font-size:clamp(20px,1.6vw,32px);letter-spacing:-.04em;font-weight:600}
+.assembly-top a,.assembly-bottom a {font-size:15px;color:#efebe3;padding:8px 0}
+.assembly a:hover {color:var(--copper)}
+.assembly-view {position:relative;max-width:900px;margin:auto}
+.assembly-view img {display:block;width:100%;height:auto}
+.assembly-view :is(canvas,svg,span),.assembly-steps {display:none}
+.assembly-notes {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr));gap:42px;max-width:1500px;margin:auto}
+.assembly small,.assembly-bottom span,.assembly-view span {
+  color:var(--copper);font:500 clamp(12px,.86vw,16px)/1.5 ui-monospace,monospace;
+  text-transform:uppercase;letter-spacing:.1em;
+}
+.assembly h3 {font-size:clamp(30px,2.5vw,48px);line-height:1.06;letter-spacing:-.045em;margin:14px 0}
+.assembly p {color:#c4cfda;font-size:clamp(17px,1.28vw,24px);line-height:1.55;max-width:39ch;text-wrap:pretty}
+.assembly-bottom {margin-top:28px}
+.assembly-bottom span {color:#9baaba;font-size:11px}
+.assembly.live {height:520svh}
+.live .assembly-stage {
+  height:100svh;position:sticky;top:0;padding-block:clamp(20px,4svh,64px);
+  display:grid;grid-template-rows:auto 1fr auto auto;
+}
+.live .assembly-notes {position:relative;display:grid;align-items:center;width:37%;margin:0;gap:0}
+.live .assembly-notes>div {grid-area:1/1;opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .22s,transform .25s}
+.live .assembly-notes>.current {opacity:1;pointer-events:auto;transform:none}
+.live h3 {font-size:clamp(38px,min(4.85vw,9svh),100px);margin:.28em 0 .38em;text-wrap:balance}
+.live .assembly-view {position:absolute;inset:14% 1% 20% 39%;max-width:none}
+.live .assembly-view img {height:100%;object-fit:contain}
+.live .assembly-view.ready img {display:none}
+.live .assembly-view.ready :is(canvas,svg,span) {display:block;position:absolute;pointer-events:none}
+.assembly:not(.live) .assembly-hint {display:none}
+.assembly-view canvas,.assembly-view svg {
+  mask-image:linear-gradient(90deg,transparent,#000 5% 95%,transparent),linear-gradient(transparent,#000 7% 93%,transparent);
+  mask-composite:intersect;
+}
+.assembly-view canvas,.assembly-view svg {inset:0;width:100%;height:100%}
+.assembly-view path {stroke:#ffbc86bf;stroke-width:1;fill:none;stroke-dasharray:4 3}
+.assembly-view .guides {stroke:#abd5fd85;stroke-dasharray:3 5}
+.assembly-view circle {fill:#ffab72;stroke:#512710;stroke-width:1.5}
+.assembly-view span {right:9%;top:3%;padding:3px 8px;background:#101822ec;border-left:2px solid var(--copper)}
+.live .assembly-steps {display:grid;grid-template-columns:repeat(7,1fr);gap:clamp(6px,1vw,21px)}
+.assembly-steps button {
+  position:relative;text-align:left;border:0;background:none;color:#a6b3c1;cursor:pointer;
+  padding:15px 0 8px;font-size:clamp(14px,1.12vw,20px);font-weight:500;
+}
+.assembly-steps button::before,.assembly-steps button::after {content:"";position:absolute;top:0;left:0;height:2px;width:100%;background:#405161}
+.assembly-steps button::after {transform-origin:left;transform:scaleX(var(--fill,0));background:var(--copper)}
+.assembly-steps button:is(:hover,[aria-current]) {color:var(--copper)}
+.live .assembly-bottom {margin-top:10px}
+@media (max-width:800px),(max-aspect-ratio:1/1) {
+  .live .assembly-stage {padding-block:2.5svh;grid-template-rows:auto 1fr auto auto auto}
+  .assembly-top {padding-bottom:6px}
+  .live .assembly-view {position:relative;inset:auto;height:100%;width:100%;min-height:0}
+  .live .assembly-view img {position:absolute}
+  .assembly-view span {right:4%;font-size:10px}
+  .live .assembly-notes {width:100%;margin:1.5svh 0 3svh}
+  .live h3 {font-size:clamp(26px,min(7.3vw,4.8svh),48px);margin:6px 0 10px;text-wrap:initial}
+  .assembly p {font-size:clamp(15px,2svh,20px);line-height:1.4;max-width:55ch}
+  .assembly-steps button {font-size:12px;padding-block:12px}
+  .live .assembly-bottom {margin:0}
+  .assembly-bottom span {font-size:10px}
+  .assembly-top a,.assembly-bottom a {font-size:13px}
+}
+@media(max-width:540px){
+  .assembly-steps button {font-size:0;text-align:center;min-height:44px}
+  
+  .assembly-steps button span {font:14px monospace}
+}
+@media(min-width:541px){.assembly-steps button span {display:none}}

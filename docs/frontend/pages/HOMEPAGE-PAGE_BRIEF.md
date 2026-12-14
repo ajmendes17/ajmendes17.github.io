@@ -9,3 +9,9 @@ Each of the six project chapters gives the project name, purpose, and a case-stu
 Opening Local Learning Studio carries the gallery’s book particles into the illustrated notebook. The other case studies share the gallery framing on desktop and mobile. Reduced motion shows each assembled form directly. The project text and links work without graphics or JavaScript.
 
 See the [sculpture brief](../../../particle-gallery/PAGE_BRIEF.md) for materials, motion, and staging.
+
+## How things work
+
+After Selected Work, each vertical gesture advances or reverses one satellite view. Visitors can jump to any of seven views. Release the scroll lock at the biography. The model illustrates AJ’s interests and project experience. The interior is conceptual. Keep the biography directly accessible through About and Skip to bio. Leave the original hero video independent of the model.
+
+Load the 3D renderer and model only near this section. Use one static exploded illustration with all the text when reduced motion is requested, scripts or WebGL are unavailable, the model fails, or the window is too short. Test forward and reverse motion, labeled chapter buttons, the bio link and the fallback.
