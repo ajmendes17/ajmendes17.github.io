@@ -306,7 +306,9 @@
       const wing = (p.x-.65)*3;
       const x = left + p.x*art.width;
       const y = top + p.y*art.height;
-      const fromX = source.left+stack[k], fromY = source.top+stack[k+1];
+      // Gallery coordinates are viewport-relative. Replay particles are already local.
+      const fromX = source.left + stack[k] - (direct ? 0 : rect.left);
+      const fromY = source.top + stack[k+1] - (direct ? 0 : rect.top);
       const size = stack[k+2];
       ink.fillStyle = p.grain > u ? source.palette[stack[k+3]]
         : p.shine + sweep*.22 > .86 ? '#fff2bb' : p.shine > .6 ? '#fbb553' : '#ae682d';

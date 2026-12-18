@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project HEIMDALL | AJ Mendes</title>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <link rel="stylesheet" href="portfolio.css?v=15">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="particle-gallery/project-transition.css">
+  <link rel="stylesheet" href="particle-gallery/case-hero.css">
+    <link rel="stylesheet" href="heimdall.css?v=coverage">
+    <script defer src="heimdall.js?v=coverage3"></script>
+  </head>
+<body id="home" class="heimdall">
+    <a class="skip" href="#main-content">Skip to content</a>
+    <header class="site-header wrap">
+        <a class="wordmark" href="index.html" aria-label="AJ Mendes home">AJM<span class="orange">.</span></a>
+        <nav aria-label="Main navigation">
+            <a href="index.html#projects">Work</a>
+            <a href="index.html#about">About</a>
+            <a href="index.html#contact">Let’s talk</a>
+        </nav>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+      <section class="case-particle-hero" aria-labelledby="case-title">
+        <div class="case-intro">
+          <a href="index.html#project-heimdall">Back to selected work</a>
+          <p class="case-category">01 / 03　·　Wearable computing</p>
+          <h1 id="case-title" data-project-title="heimdall">Project HEIMDALL</h1>
+          <p class="case-deck">My take on real-world “wall hacks” starts with two positions. Fixed radar locates a person in the room. An iPhone estimates where I am. I’m working to bring both onto one map so my glasses can point me toward someone I can’t see.</p>
+          <div class="paper-links">
+            <a href="#case-content">See the field test</a>
+            <a href="output/pdf/Project_HEIMDALL.pdf" target="_blank" rel="noopener">Read the paper (PDF)</a>
+          </div>
+        </div>
+        <figure class="hardware">
+          <img class="cover-art" src="assets/heimdall/memomind-one.png" width="1400" height="1400" alt="MemoMind One glasses with a black rectangular frame" fetchpriority="high">
+          <figcaption>Display hardware · <a href="https://www.memo-mind.com/en-global/products/memomind-one-standard" target="_blank" rel="noopener">MemoMind One product image</a></figcaption>
+        </figure>
+      </section>
+      <div id="case-content" class="wrap">
+        <figure class="overview">
+          <figcaption><h2>Through the glasses</h2><span>Field test · December 15, 2026</span></figcaption>
+          <a href="output/pdf/Project_HEIMDALL.pdf#page=17" target="_blank" rel="noopener">
+            <img src="assets/heimdall/display.webp" width="1800" height="1050" alt="Open Figure 13 in the paper. A green silhouette marks a volunteer beside the island, with a map at upper right.">
+          </a>
+          <p>Figure 13 · I aligned a glasses screenshot with a separate photo of the test. The cue used a preset point. Live radar guidance and through-wall detection remain unverified.</p>
+        </figure>
+        <section class="study">
+          <div>
+            <p class="eyebrow">MemoMind One · Field test</p>
+            <h2>Turn toward the marker</h2>
+            <p>I placed a point on the map at a kitchen island and asked a volunteer to stand there. As I turned back toward the island, a silhouette appeared in my glasses. The volunteer carried no device.</p>
+            <p>The web plugin paused when I locked my phone, so I built a native iPhone connection. The glasses echoed all 52 simulated updates, including 13 in the background.</p>
+            <p>Version 2 showed the marker within 15° of the calculated direction. That angle controlled visibility. I still need to measure how closely the marker lined up with the person.</p>
+          </div>
+          <figure>
+            <figcaption>Head turn simulation · Version 2</figcaption>
+            <svg viewBox="0 0 360 190" aria-hidden="true">
+              <path d="M36 161A144 144 0 0 1 324 161H36Z" fill="none" stroke="#867e70" stroke-dasharray="3 5"/>
+              <g id="heading">
+                <path d="M180 161L143 22A144 144 0 0 1 217 22Z" fill="#ffab712e" stroke="#ffab71"/>
+                <path d="M180 161V17" stroke="#ffab71" stroke-dasharray="5 4"/>
+              </g>
+              <circle cx="180" cy="161" r="7" fill="#ffab71"/>
+              <circle cx="180" cy="43" r="6" fill="currentColor"/>
+              <path d="M171 61V56Q180 48 189 56V61Z" fill="currentColor"/>
+              <text x="203" y="50" fill="currentColor" font-size="13">Preset point</text>
+            </svg>
+            <div hidden id="controls">
+              <label for="turn">Head turn <output for="turn" id="angle">0°</output></label>
+              <input id="turn" type="range" min="-60" max="60" value="0">
+              <p role="status">Marker visible</p>
+            </div>
+          </figure>
+        </section>
+        <section class="study">
+          <div>
+            <p class="eyebrow">VIGIL · Radar coverage</p>
+            <h2>One radar tracks position. Two check presence.</h2>
+            <p>I modeled three sensor placements. Node C uses an LD2450 to estimate where someone is. Nodes A and B use LD2410C sensors to check for presence near the couch and island. They can’t supply a missing position.</p>
+            <p>On the bench, Node C sent coordinates through an ESP32-S3 to my Python dashboard. All five samples reported one person. The next test is to compare those readings with measured floor marks.</p>
+          </div>
+          <figure class="coverage">
+            <fieldset>
+              <legend>Modeled floor coverage</legend>
+              <input id="position" name="coverage" type="radio" checked>
+              <label for="position">Position</label>
+              <input id="presence" name="coverage" type="radio">
+              <label for="presence">Presence</label>
+              <div class="position-map">
+                <img src="assets/heimdall/position.png" width="1160" height="1140" alt="Node C faces the open floor. The couch and island block parts of its modeled field.">
+                <p>C · LD2450</p>
+              </div>
+              <div class="presence-map">
+                <img src="assets/heimdall/presence.png" width="1160" height="1140" alt="Node A faces the couch from the left. Node B faces the gap between the island and pool table from the right.">
+                <p>A + B · LD2410C</p>
+              </div>
+            </fieldset>
+            <figcaption>Each square is 1 m. The model assumes a 6 m radius and a 120° field of view. Stripes mark possible furniture shadows. Coverage hasn’t been measured on site.</figcaption>
+          </figure>
+        </section>
+        <section class="study">
+          <div>
+            <p class="eyebrow">AEGIS · Motion Studio</p>
+            <h2>Closer to the route, farther from home</h2>
+            <p>I replayed nine recorded walks with ten random seeds per filter variant. The filter discarded paths that crossed walls. Only the scoring code knew the intended route.</p>
+            <p>On both loops shown here, filtering and smoothing brought the estimate closer to the route but left it farther from the start at the finish. I kept both measurements in the scorecard.</p>
+          </div>
+          <div>
+            <table>
+              <caption>Two recorded loops · Lower is better</caption>
+              <thead><tr><th scope="col">Walk and method</th><th scope="col">Mean route offset</th><th scope="col">Finish gap</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Normal · Steps alone</th><td>41.9 cm</td><td>0.54 m</td></tr>
+                <tr><th scope="row">Normal · Filter + smoothing</th><td>28.6 cm</td><td>0.93 m</td></tr>
+                <tr><th scope="row">Slow · Steps alone</th><td>33.7 cm</td><td>0.68 m</td></tr>
+                <tr><th scope="row">Slow · Filter + smoothing</th><td>19.8 cm</td><td>0.90 m</td></tr>
+              </tbody>
+            </table>
+            <small>HEIMDALL engineering test report, Table 5 · December 16, 2026</small>
+          </div>
+        </section>
+        <section class="study">
+          <div>
+            <p class="eyebrow">AEGIS · Live iPhone estimates</p>
+            <h2>When the trail goes quiet</h2>
+            <p>On the first figure eight, the possible positions spread too far apart. My phone withheld the last eight fixes. On the second walk it sent all 43. The blue trail shows which positions the glasses acknowledged.</p>
+            <p>The phone records Core Motion samples and checkpoints. I used the Swift AEGISSession and AEGISReplay modules to work with recorded walks. In Motion Studio, I replayed both figure eights and reproduced all 80 decisions, including the gaps.</p>
+          </div>
+          <figure class="evidence">
+            <img src="assets/heimdall/walks.png" width="800" height="740" alt="Two figure-eight walks. The first blue track stops at step 29 of 37. The second reaches step 43 of 43." loading="lazy">
+            <figcaption>Figure 7 · Orange shows raw estimates, blue shows acknowledged positions and dashes trace the planned walk.</figcaption>
+          </figure>
+        </section>
+        <footer><a href="index.html#project-heimdall">Back to selected work</a><a href="#main-content">Back to top</a></footer>
+      </div>
+    </main>
+    <script>
+      const turn = document.querySelector("#turn");
+      function showHeading() {
+        const degrees = turn.valueAsNumber;
+        document.querySelector("#heading").setAttribute("transform", `rotate(${degrees} 180 161)`);
+        document.querySelector("#angle").value = degrees + "°";
+        document.querySelector("#controls [role=status]").textContent =
+          Math.abs(degrees) <= 15 ? "Marker visible" : "Marker outside the display window";
+      }
+      turn.addEventListener("input", showHeading);
+      showHeading();
+      document.querySelector("#controls").hidden = false;
+    </script>
+  </body>
+</html>

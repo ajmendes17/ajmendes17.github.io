@@ -1,6 +1,6 @@
 # Local Learning Studio
 
-The second selected project opens at `lls-project-card.html` or inside the homepage gallery. The book illustration and animated motes introduce a personal study workspace in development. The hero offers a motion toggle and direct access to the study notebook.
+The third selected project opens at `lls-project-card.html` or inside the homepage gallery. The book illustration and animated motes introduce a personal study workspace in development. The cover uses the shared project header, return link above the category and Manrope title. The notebook retains its serif type. The hero offers a motion toggle and direct access to the study notebook.
 
 The notebook follows a sample graph theory lesson. Select linked notes, try a weighted path question, then see the activity and review suggestion change. These are illustrative interactions held in page memory. They do not connect to private student records or represent measured mastery.
 

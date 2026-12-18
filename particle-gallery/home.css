@@ -237,3 +237,30 @@ button.orbit-ring svg { width: 17px; }
   .sculptures p {max-width:40ch;text-wrap:pretty}
   .sculpture-stage canvas {width:min(58vw,80rem);right:max(2vw,50% - 66rem)}
 }
+
+.more-work {
+  background: #1b1c19;
+  color: #f2ebde;
+  min-height: 100svh;
+  display: grid;
+  align-items: center;
+  padding-block: clamp(2rem, 8vh, 7rem);
+  scroll-margin-top: -35px;
+}
+.more-work h2 {margin: 0 0 .8em; font-size: clamp(2.7rem, 6vw, 7rem)}
+.more-work a {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  align-items: center;
+  padding-block: clamp(1.25rem, 4vh, 3rem);
+  border-top: 1px solid #58564e;
+  scroll-margin-top: 15svh;
+}
+.more-work a:last-child {border-bottom: 1px solid #58564e}
+.more-work strong {font: 500 clamp(1.5rem, 2.7vw, 3rem)/1.2 var(--display); letter-spacing: -.045em; color: #ffbd91}
+.more-work span {color: #d2cfc6}
+.more-work a:is(:hover,:focus-visible) strong {text-decoration: underline; text-underline-offset: .2em}
+@media(max-width:700px) {
+  .more-work a {grid-template-columns: 1fr; gap: .5rem}
+}

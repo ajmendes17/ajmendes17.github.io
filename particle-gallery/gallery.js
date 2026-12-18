@@ -1,5 +1,5 @@
 (() => {
-// Each point keeps its identity across all six sampled surfaces.
+// Each point keeps its identity across the sampled surfaces.
 const canvas = document.querySelector('canvas[data-sculpture], .sculpture-stage canvas, main > canvas');
 const ctx = canvas.getContext('2d');
 const chapters = [...document.querySelectorAll('article[id^=project-]')];
@@ -65,6 +65,25 @@ function box(x, y, z, width, height, depth) {
   else a = edge;
   return [x + a * width, y + b * height, z + c * depth];
 }
+function glassesRim(side,u,v) {
+  const rounded=n=>Math.sign(n)*Math.pow(Math.abs(n),.62);
+  const tube=.041*Math.cos(tau*v);
+  return [side*.535+(.397+tube)*rounded(Math.cos(tau*u)),
+          (.293+tube)*rounded(Math.sin(tau*u)),.68+.045*Math.sin(tau*v)];
+}
+function glasses() {
+  const side=random()<.5 ? -1 : 1;
+  const part=random();
+  if(part<.62) return glassesRim(side,random(),random());
+  if(part<.69) return box(0,-.105,.68,.31,.072,.09);
+  if(part<.9) return box(side*.93,-.155,.04,.085,.13,1.28);
+  if(part<.97) return box(side*.93,-.07,-.67,.08,.24,.16);
+  return [...box(side*.93,-.155,.68,.12,.11,.1),.32];
+}
+// Keep case sculpture IDs independent of the order of featured work.
+const samplers=[gear,textbookStack,lock,chart,pawn,fieldRadio,glasses];
+const galleryOrder=chapters.map(article=>samplers[Number(article.dataset.sculpture)]);
+const shapes=isCase ? samplers : galleryOrder;
 function gear() {
   const angle = random() * tau;
   const rim = .83 + .16 * Math.min(1, Math.max(0, 1.1 + 2 * Math.cos(12 * angle)));
@@ -139,7 +158,7 @@ const palette = Array.from({length:64}, (_,i) => {
 const points = Array.from({length:matchMedia("(max-width:700px)").matches ? 21000 : 42000}, () => {
   const azimuth=random()*tau, vertical=random()*2-1, radial=Math.sqrt(1-vertical*vertical);
   const distance=.45+random()*1.3;
-  return {forms:[gear(),textbookStack(),lock(),chart(),pawn(),fieldRadio()],burst:[Math.cos(azimuth)*radial*distance,vertical*distance,Math.sin(azimuth)*radial*distance],grain:random()};
+  return {forms:shapes.map(sample=>sample()),burst:[Math.cos(azimuth)*radial*distance,vertical*distance,Math.sin(azimuth)*radial*distance],grain:random()};
 });
 // Center the horizontal footprint of every form on the turntable axis.
 const centers=points[0].forms.map(()=>[0,0,0]);

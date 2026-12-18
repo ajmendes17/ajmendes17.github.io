@@ -19,11 +19,11 @@
     <link rel="stylesheet" href="portfolio.css?v=15" />
     <link rel="stylesheet" href="mansion.css?v=1" />
     <script src="portfolio.js?v=1" defer></script>
-    <link rel="stylesheet" href="particle-gallery/home.css?v=wide1" />
+    <link rel="stylesheet" href="particle-gallery/home.css?v=more" />
     <link rel="stylesheet" href="particle-gallery/project-transition.css" />
     <script defer src="particle-gallery/orbit.js"></script>
-    <script defer src="particle-gallery/gallery.js?v=gear1"></script>
-    <script defer src="particle-gallery/snap.js?v=assembly1"></script>
+    <script defer src="particle-gallery/gallery.js?v=heimdall"></script>
+    <script defer src="particle-gallery/snap.js?v=more"></script>
     <script defer src="particle-gallery/project-viewer.js?v=gear2"></script>
     <link rel="stylesheet" href="particle-gallery/assembly.css" />
     <script type="module" src="particle-gallery/assembly.js?v=3"></script>
@@ -72,12 +72,18 @@
       </section>
       <section id="projects" class="sculptures" aria-label="Selected projects">
         <div class="sculpture-stage"><canvas aria-hidden="true"></canvas></div>
-<article id="project-1"><div><small>01 / 06　 ·　 Systems integration</small><h2 data-project-title="acme-integration">Manufacturing integration</h2><p>Grafana dashboards and a reporting framework for aerospace project managers.</p><a href="acme-integration.html?v=wide1">View project</a></div></article>
-<article id="project-2"><div><small>02 / 06　 ·　 Learning software</small><h2 data-project-title="lls-project-card">Local Learning Studio</h2><p>A personal study workspace that connects lecture notes, practice attempts and what to review next.</p><a href="lls-project-card.html?v=wide1">View project</a></div></article>
-<article id="project-3"><div><small>03 / 06　 ·　 Security</small><h2 data-project-title="secure-chat-app">Secure Chat</h2><p>Private conversations protected by end-to-end encryption.</p><a href="secure-chat-app.html">View project</a></div></article>
-<article id="project-4"><div><small>04 / 06　 ·　 Machine learning</small><h2 data-project-title="marketpulse-ai">MarketPulse AI</h2><p>Comparing models to understand how they behave on market data.</p><a href="marketpulse-ai.html">View project</a></div></article>
-<article id="project-5"><div><small>05 / 06　 ·　 Game development</small><h2 data-project-title="clue-game">ClueGame</h2><p>Graph-driven movement and deduction on a configurable game board.</p><a href="clue-game.html">View project</a></div></article>
-<article id="project-6"><div><small>06 / 06　 ·　 Learning tools</small><h2 data-project-title="call-for-fire-trainer">Call for Fire Trainer</h2><p>A focused environment for practice and review.</p><a href="call-for-fire-trainer.html">View project</a></div></article>
+<article id="project-heimdall" data-sculpture="6"><div><small>01 / 03　 ·　 Wearable computing</small><h2 data-project-title="heimdall">Project HEIMDALL</h2><p>I’m pairing radar sensing with indoor localization so smart glasses can guide you toward someone out of sight, even if they carry no device.</p><a href="heimdall.html?v=coverage3">View project</a></div></article>
+<article id="project-1" data-sculpture="0"><div><small>02 / 03　 ·　 Systems integration</small><h2 data-project-title="acme-integration">Manufacturing integration</h2><p>Grafana dashboards and a reporting framework for aerospace project managers.</p><a href="acme-integration.html?v=wide1">View project</a></div></article>
+<article id="project-2" data-sculpture="1"><div><small>03 / 03　 ·　 Learning software</small><h2 data-project-title="lls-project-card">Local Learning Studio</h2><p>A personal study workspace that connects lecture notes, practice attempts and what to review next.</p><a href="lls-project-card.html?v=cover9">View project</a></div></article>
+      </section>
+      <section class="more-work" id="more-projects" aria-labelledby="more-title">
+        <div class="wrap">
+          <h2 id="more-title">More Projects</h2>
+          <a id="project-4" href="marketpulse-ai.html"><strong>MarketPulse AI</strong><span>Comparing machine learning models on market data</span></a>
+          <a id="project-3" href="secure-chat-app.html"><strong>Secure Chat</strong><span>End-to-end encryption for private conversations</span></a>
+          <a id="project-6" href="call-for-fire-trainer.html"><strong>Call for Fire Trainer</strong><span>Practice and review for call-for-fire procedures</span></a>
+          <a id="project-5" href="clue-game.html"><strong>ClueGame</strong><span>Graph-based movement and deduction on a configurable board</span></a>
+        </div>
       </section>
       <section class="assembly" id="how-it-works" aria-labelledby="assembly-title">
         <div class="assembly-stage">
@@ -242,48 +248,44 @@
           </div>
         </div>
         <div class="experience-row">
-          <span class="eyebrow">CURRENT / COURSE PROJECT</span>
+          <span class="eyebrow">AUG — DEC 2026</span>
           <div>
-            <h3>Software development & client liaison</h3>
-            <p>Aerospace manufacturing company · CSCI-370</p>
+            <h3>Software Development Intern Team Lead &amp; Client Liaison</h3>
+            <p>ExoTerra Resource LLC · Colorado School of Mines Field Session</p>
           </div>
-          <p>
-            Connecting client needs with a student team’s work on manufacturing
-            data integration and run-step timelines.
-          </p>
+          <p>Led a four-person team and client demos. I wrote most of the PostgreSQL reporting views and built Grafana dashboards that showed where manufacturing steps paused and for how long.</p>
         </div>
         <div class="experience-row">
-          <span class="eyebrow">JAN — MAY 2026</span>
+          <span class="eyebrow">FALL 2026</span>
           <div>
-            <h3>Undergraduate data science research</h3>
-            <p>The Data Mine · Purdue University</p>
+            <h3>Undergraduate Data Science Researcher</h3>
+            <p>Purdue AI Engine · S-TRACE</p>
           </div>
-          <p>
-            Python evaluation tooling and controlled clustering experiments for
-            a cybersecurity project with CrowdStrike collaborators.
-          </p>
+          <p>Built Python modules to retrieve orbital records from Space-Track and store them in SQLite. I added a dashboard filter to reconstruct which records were available on a given date.</p>
         </div>
         <div class="experience-row">
-          <span class="eyebrow">SUMMER 2025</span>
+          <span class="eyebrow">MAY — NOV 2026</span>
           <div>
-            <h3>Electrical control panel technician</h3>
+            <h3>AI Research Contributor (Contract)</h3>
+            <p>Handshake AI</p>
+          </div>
+          <p>Created research tasks, verified sources and evaluated AI responses for factual errors and recurring failure patterns.</p>
+        </div>
+        <div class="experience-row">
+          <span class="eyebrow">SPRING 2026</span>
+          <div>
+            <h3>Undergraduate Data Science Researcher</h3>
+            <p>The Data Mine, Purdue University · CrowdStrike</p>
+          </div>
+          <p>Tested how noise and feature selection affected K-means clustering on synthetic cybersecurity data. I visualized cluster drift and presented the results to CrowdStrike and research collaborators.</p>
+        </div>
+        <div class="experience-row">
+          <span class="eyebrow">JUN — AUG 2025</span>
+          <div>
+            <h3>Electrical Control Panel Technician</h3>
             <p>Xpect Solutions · Longmont, CO</p>
           </div>
-          <p>
-            Turning engineering schematics into carefully assembled, wired, and
-            labeled industrial control panels.
-          </p>
-        </div>
-        <div class="experience-row">
-          <span class="eyebrow">2020 — 2024</span>
-          <div>
-            <h3>Construction & general labor</h3>
-            <p>Formit Right Concrete · Longmont, CO</p>
-          </div>
-          <p>
-            Five summers of hands-on work, teamwork, and follow-through in
-            changing jobsite conditions.
-          </p>
+          <p>Assembled and wired industrial control panels from schematics, wiring diagrams and technical drawings.</p>
         </div>
       </section>
       <section class="contact-section" id="contact">

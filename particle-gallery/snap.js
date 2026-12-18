@@ -1,6 +1,6 @@
 // One gesture per project or satellite view. Release native scrolling at the bio.
 (() => {
-  const pages = [...document.querySelectorAll('article[id^="project-"]')];
+  const pages = [...document.querySelectorAll('article[id^="project-"], #more-projects')];
   if (!pages.length) return;
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const assembly = document.querySelector('.assembly');
@@ -16,6 +16,12 @@
     const projects = pages.map(page => page.getBoundingClientRect().top);
     if (projects[0] > innerHeight * .55) return null;
     const last = projects.at(-1);
+    // Allow short screens to traverse the whole list before the next snap.
+    const more = document.getElementById('more-projects');
+    if (more && more.offsetHeight > innerHeight) {
+      const bottom = last + more.offsetHeight - innerHeight;
+      if (last <= 2 && bottom >= -2 && (direction > 0 ? bottom > 2 : last < -2)) return null;
+    }
     const live = stage && assembly.classList.contains('live');
     if (live) {
       const rect = assembly.getBoundingClientRect();

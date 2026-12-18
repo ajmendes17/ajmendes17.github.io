@@ -1,0 +1,82 @@
+.study {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 7vw;
+  padding-block: clamp(3rem, 7vw, 8rem);
+  border-bottom: 1px solid var(--line);
+  align-items: center;
+}
+.study h2 {font-size: clamp(2.2rem, 4vw, 4.8rem); margin: .4em 0}
+.study p:not(.eyebrow) {line-height: 1.65; margin-top: 1rem}
+.study h3 {font-size: 1.35rem}
+.study p + h3 {margin-top: 2rem}
+.study figure {margin: 0; background: #20221f; color: var(--paper); padding: clamp(1.2rem, 3vw, 3rem)}
+.study figcaption, .study caption {font: 500 .83rem/1.5 monospace; text-align: left; margin-bottom: 1.5rem}
+.study svg {width: 100%; display: block}
+.study label {display: flex; justify-content: space-between}
+.study input {width: 100%; accent-color: #ffab71; margin: 0; height: 44px}
+#controls p {margin: 0; color: #ffb982}
+.study table {width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; margin-bottom: 1rem}
+.study :is(th,td) {padding: 1em .35em; text-align: right; border-bottom: 1px solid var(--line)}
+.study th:first-child {text-align: left; padding-left: 0}
+.study td {white-space: nowrap}
+.study tbody th {font-weight: 450}
+.study tbody tr:nth-child(even) {background: #eae6db}
+.study small {color: #625f56}
+.heimdall footer {display: flex; justify-content: space-between; padding-block: 3rem; text-decoration: underline; text-underline-offset: .3em}
+@media(max-width: 850px) {
+  .study {grid-template-columns: 1fr; gap: 2rem}
+  .study table {font-size: .9rem}
+}
+@media(max-width: 400px) {
+  .heimdall .case-intro h1 {font-size: 11vw}
+}
+
+.heimdall .case-particle-hero {
+  background: var(--paper);
+  color: var(--ink);
+  padding: 4vw 5vw;
+  min-height: 0;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+}
+.heimdall .case-intro :is(h1,.case-deck) {color: var(--ink)}
+.heimdall .case-intro :is(.case-category,a) {color: #a43a19}
+.heimdall .case-intro h1 {font-weight: 650; font-size: clamp(3rem, 6.5vw, 8rem)}
+.paper-links {display: flex; flex-wrap: wrap; gap: 1rem 1.6rem; font-weight: 600}
+.paper-links a,.hardware a {text-decoration: underline; text-underline-offset: .3em}
+.hardware,.overview {margin: 0}
+.hardware {
+  position: relative;
+  aspect-ratio: 1.22;
+  display: grid;
+  place-items: center;
+  background: repeating-radial-gradient(circle, transparent 0 19%, #322f2512 19% calc(19% + 1px));
+}
+.hardware img {position: absolute; width: 124%; height: auto; pointer-events: none}
+.hardware figcaption {position: absolute; bottom: 0; text-align: center; font-size: .85rem}
+.overview {background: #161715; color: var(--paper); padding: clamp(1rem, 3vw, 3rem)}
+.overview figcaption {display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem}
+.overview h2 {font-size: clamp(2rem, 4vw, 4.6rem); margin: 0}
+.overview span {font: .85rem monospace; color: #ffbd91}
+.overview p {color: #d6d1c6; margin: 1.2rem 0 0; max-width: 78ch}
+.overview a,.overview img,.evidence img {display: block; width: 100%; height: auto}
+.study .evidence {padding: 0; background: transparent; color: var(--ink)}
+.evidence figcaption {margin: 1rem 0 0}
+@media(max-width:700px) {
+  .heimdall .case-particle-hero {grid-template-columns: 1fr; padding: 2rem 6vw; gap: 1rem}
+  .heimdall .case-intro h1 {font-size: 11vw}
+  .hardware {aspect-ratio: 1.45}
+  .hardware figcaption {font-size: .78rem}
+}
+
+.study .coverage {background: #1b1e1c; padding: clamp(1rem, 3vw, 2rem)}
+.coverage fieldset {border: 0; padding: 0; min-width: 0; margin: 0; text-align: center}
+.coverage legend {font: 500 .9rem monospace; margin: 0 auto 1rem}
+.coverage input {position: absolute; opacity: 0; width: 1px; height: 1px}
+.coverage label {display: inline-block; width: 46%; padding: .7rem 0; border: 1px solid #77766d; cursor: pointer}
+.coverage input:checked + label {background: #f5dfc6; border-color: #f5dfc6; color: #24231f}
+.coverage input:focus-visible + label {outline: 2px solid #ffab71; outline-offset: 3px}
+#presence:checked ~ .position-map, #position:checked ~ .presence-map {display: none}
+.coverage img {display: block; width: 100%; height: auto}
+.study .coverage p {margin: 0; font-weight: 600}
+.study .coverage figcaption {margin: 1rem 0 0; color: #ddd9ce}

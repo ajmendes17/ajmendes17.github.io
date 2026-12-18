@@ -6,28 +6,26 @@ button:focus-visible,a:focus-visible {outline-color:#d37c29;outline-offset:3px}
 .case-particle-hero {
   position:relative;isolation:isolate;overflow:hidden;background:#09130e;color:var(--paper);
   display:flex;flex-direction:column;justify-content:space-between;
-  min-height:max(100svh,640px);gap:36px;padding:4.5svh 6vw;
+  align-items:stretch;min-height:calc(100svh - 104px);gap:36px;padding:4.5svh 5vw;
+}
+.case-intro {max-width:42vw;margin-block:auto}
+@media(min-width:761px) and (aspect-ratio > 6/5) {
+  .case-particle-hero .case-deck {max-width:min(33vw,40ch)}
 }
 .library {position:absolute;z-index:-1;right:0;top:50%;width:min(91vw,161svh);aspect-ratio:1672/941;
   transform:translateY(-50%);mask-image:linear-gradient(to right,transparent,#000 28%),linear-gradient(transparent,#000 15% 87%,transparent);mask-composite:intersect}
 .library img,.library canvas {position:absolute;width:100%;height:100%;inset:0}
 [data-particle-book] {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
-.case-particle-hero header,.base,footer,.studio-bar,figcaption {display:flex;justify-content:space-between;align-items:center;gap:12px}
-.brand {font:800 30px/1 var(--display);letter-spacing:-.03em}
-.brand span,em,.intro .folio {color:var(--gold)}
-.back,#motion {border:1px solid #fff7;background:#08150eb8;border-radius:30px;font-size:14px;padding:10px 19px}
+.base,footer,.studio-bar,figcaption {display:flex;justify-content:space-between;align-items:center;gap:12px}
+#motion {border:1px solid #fff7;background:#08150eb8;border-radius:30px;font-size:14px;padding:10px 19px}
 #motion {width:44px;height:44px;padding:0;font-weight:bold}
 #replay-book {margin-left:auto;min-height:44px;color:var(--gold);font-size:14px}
 #replay-book:hover {text-decoration:underline;text-underline-offset:4px}
 @media(max-width:365px){.base {gap:6px}.base .folio {font-size:9px}#replay-book {font-size:12px}}
-.back:hover,#motion:hover {background:var(--paper);color:var(--ink)}
+#motion:hover {background:var(--paper);color:var(--ink)}
 .folio,small {font:500 12px/1.6 "JetBrains Mono",monospace;letter-spacing:.09em;text-transform:uppercase}
 .base .folio::before {content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--gold);margin-right:11px}
-h1,h2,h3 {font-family:var(--serif);font-weight:400;letter-spacing:-.052em;line-height:1.02}
-h1 {font-size:min(6.95vw,13svh);margin:.23em 0 .28em -.035em}
-.deck {font-size:clamp(17px,1.38vw,24px);line-height:1.55;max-width:min(34vw,38ch);color:#e1e4da}
-.open {display:inline-flex;align-items:center;gap:12px;margin-top:32px;background:var(--gold);color:#13251a;padding:14px 23px;border-radius:30px;font-weight:600}
-.open:hover {background:var(--paper)}
+h2,h3 {font-family:var(--serif);font-weight:400;letter-spacing:-.052em;line-height:1.02}
 .studio-bar,footer {padding:18px 6vw;color:var(--paper);background:#11271e;font-size:15px}
 .studio-bar {min-height:78px}
 .studio-bar b {margin:0 8px;color:var(--gold)}
@@ -109,14 +107,10 @@ td,th {padding:14px 22px;border-bottom:1px solid var(--rule)}
 }
 
 @media(max-aspect-ratio: 6/5), (max-width:760px) {
-  .case-particle-hero {min-height:max(100svh,760px);padding-block:24px;gap:15px}
-  .library {width:min(151vw,80svh);top:8%;right:50%;transform:translateX(34%);mask-image:linear-gradient(transparent,#000 18% 78%,transparent),linear-gradient(to left,transparent,#000 5% 90%,transparent)}
-  .intro {margin-top:min(66vw,41svh);position:relative}
-  h1 {font-size:min(13vw,9svh)}
-  .deck {max-width:39ch;font-size:17px}
-  .open {margin-top:22px;font-size:15px}
-  .back {font-size:13px;padding:8px 13px}
-  .brand {font-size:25px}
+  .case-particle-hero {min-height:calc(100svh - 82px);padding:24px 6vw;gap:20px}
+  .case-intro {max-width:none;margin:min(66vw,41svh) 0 0}
+  .case-particle-hero .case-intro h1 {font-size:clamp(2.4rem,9vw,4.5rem)}
+  .library {width:min(151vw,80svh);top:0;right:50%;transform:translateX(34%);mask-image:linear-gradient(transparent,#000 18% 78%,transparent),linear-gradient(to left,transparent,#000 5% 90%,transparent)}
   .folio {font-size:11px}
 }
 @media(max-width:760px){
